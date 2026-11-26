@@ -40,6 +40,45 @@ public class GestionUsuarioController {
         return "usuarios";
     }
 
+    //Mostrar formulario para agregar un usuario
+    @GetMapping("/nuevo")
+    public String nuevo(Model model){
+
+        //Enviar el usuario al formulario
+        model.addAttribute("usuario", new Usuario());
+
+        //Mostrar el formulario de registro
+        return "nuevo-usuario";
+    }
+
+    //Guardar el nuevo usuario
+    @PostMapping("/guardar")
+    public String guardar(@Valid @ModelAttribute("usuario") Usuario usuario, BindingResult errores, Model model, RedirectAttributes flash){
+
+        //Comprobar erroes en los datos ingresados
+        if (errores.hasErrors()) {
+            return "nuevo-usuario";
+        }
+
+        //Comprobar que el rol sea válido
+        if (usuario.getRol() == null || (!usuario.getRol().equals("CLIENTE") && !usuario.getRol().equals("ENTRENADOR"))){
+            model.addAttribute("error", "El rol seleccionado no es válido");
+            return "nuevo-usuario";
+        }
+
+        try{
+            //Guardar el usuario mediante el servicio
+            service.crear(usuario);
+
+            flash.addFlashAttribute("mensaje", "Usuario agregado correctamente");
+
+            return "redirect:/usuarios";
+        }catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            return "nuevo-usuario";
+        }
+    }
+
     //Mostrar formulario de edición de usuarios
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Long id, Model model){

@@ -18,7 +18,7 @@ public class SecurityConfig {
            .authorizeHttpRequests(auth -> auth
             
              //Permite el registro y el acceso a la consola H2
-             .requestMatchers("/registro/**", "/h2-console/**", "/css/**").permitAll()
+             .requestMatchers("/registro/**", "/recuperar/**","/h2-console/**", "/css/**").permitAll()
              //Permite el acceso al login
              .requestMatchers("/login").permitAll()
              //La gestión de usuarios requiere ser ENTRENADOR

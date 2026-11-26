@@ -169,5 +169,36 @@ public class UsuarioService {
     public List<Usuario> listarEntrenadores(){
         return repo.findByRolAndActivoTrue("ENTRENADOR");
     }
+
+    //Recuperar la contraseña del usuario
+    @Transactional 
+    public void recuperarPassword(String email, String cedula, String nuevaPassword) {
+
+        //Buscar el usuario por medio de correo y cedula
+        Usuario usuario = repo.findByEmailAndCedula(email, cedula).orElseThrow(() -> new IllegalArgumentException("El correo electronico o cédula no coinciden"));
+
+        //Comprobar que la cuenta se encuentre activa
+        if (!usuario.isActivo()){
+            throw new IllegalArgumentException("La cuenta esta inactiva");
+
+        }
+
+        //Comprobar que la nueva contraseña no este vacia
+        if (nuevaPassword == null || nuevaPassword.isBlank()){
+            throw new IllegalArgumentException("La contraseña es obligatoria");
+
+        }
+
+        //Comprobar que la contraseña cumpla con el maximo y minimo de caracteres
+        if (nuevaPassword.length() < 8 || nuevaPassword.length() > 12){
+            throw new IllegalArgumentException("La contraseña debe tener entre 8 y 12 caracteres");
+        }
+
+        //Cifrado de la nueva contraseña con BCrypt
+        usuario.setPassword(passwordEncoder.encode(nuevaPassword));
+
+        //Guardar la nueva contraseña del usuario
+        repo.save(usuario);
+    }
     
 }

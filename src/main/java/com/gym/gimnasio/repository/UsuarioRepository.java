@@ -11,6 +11,9 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     //Buscar un usuario por correo electrónico
     Optional<Usuario> findByEmail(String email);
 
+    //Buscar usuario por correo y cedula para recuperar la contraseña
+    Optional<Usuario> findByEmailAndCedula(String email, String cedula);
+
     //Comprobar si ya existe un correo electrónico igual
     boolean existsByEmail(String email);
 
