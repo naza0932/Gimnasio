@@ -20,15 +20,23 @@ public class Reserva {
     @JoinColumn(name = "clase_id", nullable = false)
     private Clase clase;
 
+    //Estado actual de la reserva
+    @Enumerated(EnumType.STRING)
+    private EstadoReserva estado = EstadoReserva.ACTIVA;
+
+    //Constructor vacio
     public Reserva(){
 
     }
 
+    //Constructor para crear una reserva
     public Reserva(Usuario cliente, Clase clase){
         this.cliente = cliente;
         this.clase = clase;
+        this.estado = EstadoReserva.ACTIVA;
     }
 
+    //Getters y setters
     public Long getId() {
         return id;
     }
@@ -53,6 +61,13 @@ public class Reserva {
         this.clase =  clase;
     }
 
+    public EstadoReserva getEstado() {
+        return estado;
+    }
+
+    public void setEstado(EstadoReserva estado) {
+        this.estado =  estado;
+    }
 
     
 }
