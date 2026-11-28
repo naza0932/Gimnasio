@@ -46,6 +46,9 @@ public class Clase {
     @Min(value = 1, message = "La capacidad debe ser mayor que cero")
     private Integer capacidad;
 
+    //Avisa si la clase fue cancelada
+    private boolean cancelada = false;
+
     //Constructor vacío
     public Clase(){
 
@@ -114,6 +117,14 @@ public class Clase {
 
     public void setCapacidad(Integer capacidad){
         this.capacidad = capacidad;
+    }
+
+    public boolean isCancelada(){
+        return cancelada;
+    }
+
+    public void setCancelada(boolean cancelada){
+        this.cancelada = cancelada;
     }
 
 }

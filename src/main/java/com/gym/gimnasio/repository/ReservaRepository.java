@@ -20,5 +20,8 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
     //Consulta las reservas activas del cliente
     List<Reserva> findByClienteAndEstado(Usuario cliente, EstadoReserva estado);
+
+    //Consultar todas las reservas del cliente ordenadas por fecha
+    List<Reserva> findByClienteOrderByClaseFechaAsc(Usuario cliente);
     
 }

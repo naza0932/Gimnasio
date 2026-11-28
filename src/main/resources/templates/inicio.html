@@ -73,6 +73,17 @@
                 </div>
             </div> 
 
+            <!--Opción para que los clientes puedan consultar sus reservas-->
+            <div class="col-md-6 mb-3" sec:authorize="hasRole('CLIENTE')">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Mis reservas</h5>
+                        <p class="card-text">Consultar mis reservas activas y el historial de reservas</p>
+                        <a th:href="@{/reservas/mis-reservas}" class="btn btn-primary">Ver mis reservas</a>
+                    </div>
+                </div>
+            </div> 
+
         </div>
     </div>
 </body>
