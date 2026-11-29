@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.time.LocalDate;
+import java.math.BigDecimal;
 
 //Contiene la logica de los pagos y su estado de membresia
 @Service
@@ -30,7 +31,7 @@ public class PagoService {
     public Pago crear(Pago pago){
 
         //Comprobrar que se haya seleccionado un cliente
-        if (pago.getCliente() == null){
+        if (pago.getCliente() == null || pago.getCliente().getId() == null){
             throw new IllegalArgumentException("Debe seleccionar un cliente por favor");
         }
 
@@ -43,7 +44,7 @@ public class PagoService {
         }
 
         //Comprobar si el monto es mayor que cero
-        if (pago.getMonto() == null || pago.getMonto().compareTo(java.math.BigDecimal.ZERO) <=0) {
+        if (pago.getMonto() == null || pago.getMonto().compareTo(BigDecimal.ZERO) <=0) {
             throw new IllegalArgumentException("El monto debe ser mayor que cero");
         }
 
@@ -67,12 +68,12 @@ public class PagoService {
 
     //Se contulta el historial de pagos de un cliente
     public List<Pago> listarPorCliente(Usuario cliente) {
-        return repo.findByClienteOrderByFechaPagoDesc(cliente);
+        return repo.findByClienteOrderByFechaPagoDescIdDesc(cliente);
     }
 
     //Buscar el ultimo pago de un cliente
     public Optional<Pago> ultimoPago(Usuario cliente) {
-        return repo.findFirstByClienteOrderByFechaPagoDesc(cliente);
+        return repo.findFirstByClienteOrderByFechaPagoDescIdDesc(cliente);
     }
 
     //Comprobar si el cliente esta al día con la membresia

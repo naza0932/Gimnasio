@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar pago</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+
+    <h2>Registrar pago de membresia</h2>
+
+    <!--mensaje de error-->
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <!--mensaje de confirmación-->
+    <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+
+    <!--Formulario para registrar el pago-->
+    <form th:object="${pago}" method="post" th:action="@{/pagos/guardar}">
+
+        <!--Seleccionar cliente-->
+        <div class="mb-3">
+            <label class="form-label">Cliente</label>
+            <select name="clienteId" class="form-select" required>
+                <option value="">Seleccione un cliente</option>
+                <option th:each="cliente : ${clientes}" th:value="${cliente.id}" th:text="${cliente.nombre}" th:selected="${pago.cliente != null && pago.cliente.id == cliente.id}"></option>
+            </select>
+        </div>
+
+        <!--Fecha en la que se realizo el pago-->
+        <div class="mb-3">
+            <label class="form-label">Fecha de pago</label>
+            <input type="date" th:field="*{fechaPago}" class="form-control">
+            <div class="text-danger" th:errors="*{fechaPago}"></div>
+        </div>
+
+        <!--Monto del pago-->
+        <div class="mb-3">
+            <label class="form-label">Monto</label>
+            <input type="number" step="0.01" min="0.01" th:field="*{monto}" class="form-control">
+            <div class="text-danger" th:errors="*{monto}"></div>
+            
+        </div>
+
+        <!--Fecha hasta la que se tiene cubierta la membresia-->
+        <div class="mb-3">
+            <label class="form-label">Fecha de vencimiento</label>
+            <input type="date" th:field="*{fechaVencimiento}" class="form-control">
+            <div class="text-danger" th:errors="*{fechaVencimiento}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Registrar pago</button>
+        <a th:href="@{/inicio}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

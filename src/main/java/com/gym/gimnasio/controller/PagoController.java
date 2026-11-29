@@ -41,7 +41,14 @@ public class PagoController {
 
     //Guardar el nuevo pago
     @PostMapping("/guardar")
-    public String guardar(@Valid @ModelAttribute("pago") Pago pago, BindingResult errores, @RequestParam("clienteId") Long clienteId, Model model, RedirectAttributes flash) {
+    public String guardar(@Valid @ModelAttribute("pago") Pago pago, BindingResult errores, @RequestParam(required = false) Long clienteId, Model model, RedirectAttributes flash) {
+
+        //Comprobar si se selecciono un cliente 
+        if (clienteId == null) {
+            model.addAttribute("error", "Debe seleccionar un cliente");
+            model.addAttribute("clientes", service.listarClientesActivos());
+            return "formulario-pago";
+        }
 
         //Comprobar errores en los datos ingresados
         if (errores.hasErrors()) {

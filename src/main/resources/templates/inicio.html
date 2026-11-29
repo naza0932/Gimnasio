@@ -51,6 +51,28 @@
                 </div>
             </div> 
 
+            <!--Opcion para registrar pagos-->
+            <div class="col-md-6 mb-3" sec:authorize="hasRole('ENTRENADOR')">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Gestión de pagos</h5>
+                        <p class="card-text">Registrar los pagos de membresia de los clientes</p>
+                        <a th:href="@{/pagos/nuevo}" class="btn btn-primary">Registrar pago</a>
+                    </div>
+                </div>
+            </div>
+
+            <!--Opcion para consultar clientes morosos-->
+            <div class="col-md-6 mb-3" sec:authorize="hasRole('ENTRENADOR')">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Clientes morosos</h5>
+                        <p class="card-text">Consultar los clientes que tienen la membresia vencida</p>
+                        <a th:href="@{/pagos/morosos}" class="btn btn-primary">Ver clientes morosos</a>
+                    </div>
+                </div>
+            </div>
+
             <!--Opción para que los clientes puedan ver las clases-->
             <div class="col-md-6 mb-3" sec:authorize="hasRole('CLIENTE')">
                 <div class="card shadow-sm">
@@ -83,6 +105,17 @@
                     </div>
                 </div>
             </div> 
+
+            <!--Opción para que el cliente consulte su membresia-->
+            <div class="col-md-6 mb-3" sec:authorize="hasRole('CLIENTE')">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Mi membresia</h5>
+                        <p class="card-text">Consultar el estado de mi membresia y el historial de pagos</p>
+                        <a th:href="@{/pagos/mi-membresia}" class="btn btn-primary">Consultar mi membresia</a>
+                    </div>
+                </div>
+            </div>
 
         </div>
     </div>

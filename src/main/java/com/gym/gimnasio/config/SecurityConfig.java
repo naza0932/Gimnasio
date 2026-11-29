@@ -19,16 +19,28 @@ public class SecurityConfig {
             
              //Permite el registro y el acceso a la consola H2
              .requestMatchers("/registro/**", "/recuperar/**","/h2-console/**", "/css/**").permitAll()
+
              //Permite el acceso al login
              .requestMatchers("/login").permitAll()
+
              //La gestión de usuarios requiere ser ENTRENADOR
              .requestMatchers("/usuarios/**").hasRole("ENTRENADOR")
+
              //El perfil y reservas requiere ser CLIENTE
              .requestMatchers("/mi-perfil/**", "/reservas/**").hasRole("CLIENTE")
+
+              //El cliente puede consultar su membresia así como historial de pagos
+             .requestMatchers("/pagos/mi-membresia").hasRole("CLIENTE")
+
+              //Registrar los pagos y consultar clientes morosos solo puede tenerlo ENTRENADOR
+             .requestMatchers("/pagos/nuevo", "/pagos/guardar", "/pagos/morosos").hasRole("ENTRENADOR")
+
              //Crear y editar clases requiere ser ENTRENADOR
              .requestMatchers("/clases/nueva", "/clases/guardar", "/clases/*/editar", "/clases/*/actualizar").hasRole("ENTRENADOR")
+
              //Los usuarios autenticados pueden consultar las clases
              .requestMatchers("/clases/**").authenticated()
+
              //Las demás rutas neceistan que el usuario haya iniciado sesión
              .anyRequest().authenticated()
             )

@@ -10,9 +10,9 @@ import java.util.Optional;
 public interface PagoRepository extends JpaRepository <Pago, Long> {
 
     //Consultar el historial de pagos de un cliente
-    List<Pago> findByClienteOrderByFechaPagoDesc(Usuario cliente);
+    List<Pago> findByClienteOrderByFechaPagoDescIdDesc(Usuario cliente);
 
     //Buscar el ultimo pago registrado de un cliente
-    Optional<Pago> findFirstByClienteOrderByFechaPagoDesc(Usuario cliente);
+    Optional<Pago> findFirstByClienteOrderByFechaPagoDescIdDesc(Usuario cliente);
     
 }
