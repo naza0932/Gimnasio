@@ -64,7 +64,7 @@ public class ReservaController {
 
         }
 
-        return "redirect:/clases";
+        return "redirect:/reservas/mis-reservas";
     }
 
     //Consultar las reservas del cliente

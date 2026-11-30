@@ -49,11 +49,11 @@
 
                 <td>
                     <!--Cancelar solamente reservas activas-->
-                    <form th:if="${reserva.estado.name()== 'ACTIVA'}" th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post">
+                    <form th:if="${reserva.estado != null and reserva.estado.name()== 'ACTIVA'}" th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}" method="post">
                         <button type="submit" class="btn btn-danger btn-sm">Cancelar</button>
                     </form>
                     
-                    <span th:if="${reserva.estado.name() == 'CANCELADA'}">Sin acciones</span>
+                    <span th:if="${reserva.estado == null or reserva.estado.name() == 'CANCELADA'}">Sin acciones</span>
                 </td>
             </tr>
             

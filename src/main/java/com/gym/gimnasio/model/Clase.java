@@ -47,6 +47,7 @@ public class Clase {
     private Integer capacidad;
 
     //Avisa si la clase fue cancelada
+    @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean cancelada = false;
 
     //Constructor vacío

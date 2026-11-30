@@ -52,6 +52,7 @@ public class PagoController {
 
         //Comprobar errores en los datos ingresados
         if (errores.hasErrors()) {
+            model.addAttribute("error", "Revise los datos ingresados");
             model.addAttribute("clientes", service.listarClientesActivos());
             return "formulario-pago";
         }
