@@ -67,6 +67,23 @@ public class ReservaController {
         return "redirect:/reservas/mis-reservas";
     }
 
+    //El entrenador puede cancelar una reserva de un cliente
+    @PostMapping("/{id}/cancelar-entrenador")
+    public String cancelarPorEntrenador(@PathVariable Long id, RedirectAttributes flash) {
+
+        try{
+            //Cancelar la reserva
+            service.cancelarPorEntrenador(id);
+
+            flash.addFlashAttribute("mensaje", "Reserva cancelada correctamente!");
+
+        }catch (IllegalArgumentException e) {
+            flash.addFlashAttribute("error", e.getMessage());
+        }
+
+        return "redirect:/reservas/administrar";
+    }
+
     //Consultar las reservas del cliente
     @GetMapping("/mis-reservas")
     public String misReservas(Authentication authentication, Model model) {

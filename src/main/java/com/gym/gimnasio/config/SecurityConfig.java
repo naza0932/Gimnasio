@@ -26,8 +26,14 @@ public class SecurityConfig {
              //La gestión de usuarios requiere ser ENTRENADOR
              .requestMatchers("/usuarios/**").hasRole("ENTRENADOR")
 
-             //El perfil y reservas requiere ser CLIENTE
-             .requestMatchers("/mi-perfil/**", "/reservas/**").hasRole("CLIENTE")
+             //El perfil requiere ser CLIENTE
+             .requestMatchers("/mi-perfil/**").hasRole("CLIENTE")
+
+             //Administrar las reservas y su cancelación requiere ser ENTRENADOR
+             .requestMatchers("/reservas/administrar/**", "/reservas/*/cancelar-entrenador").hasRole("ENTRENADOR")
+
+             //Las funciones de reservas del cliente requieren ser CLIENTE
+             .requestMatchers("/reservas/**").hasRole("CLIENTE")
 
               //El cliente puede consultar su membresia así como historial de pagos
              .requestMatchers("/pagos/mi-membresia").hasRole("CLIENTE")

@@ -33,10 +33,15 @@ public class GestionClaseController {
     @GetMapping 
     public String listar(Model model){
         List<Clase> clases = service.listar();
+        //Se guarda la cantidad de cupos ocupados por la clase
         Map<Long, Integer> cuposOcupados = new HashMap<>();
 
         for (Clase clase : clases) {
-            int ocupados = reservaService.listarPorClase(clase).size();
+
+            //Consulta solo reservas activas
+            int ocupados = reservaService.listarActivasPorClase(clase).size();
+
+            //Se guarda la cantidad de cupos ocupados
             cuposOcupados.put(clase.getId(), ocupados);
         }
 

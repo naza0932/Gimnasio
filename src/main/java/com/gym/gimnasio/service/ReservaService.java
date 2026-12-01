@@ -28,6 +28,11 @@ public class ReservaService {
         return repo.findByClase(clase);
     }
 
+    //Consultar solo reservas activas de una clase
+    public List<Reserva> listarActivasPorClase(Clase clase) {
+        return repo.findByClaseAndEstado(clase, EstadoReserva.ACTIVA);
+    }
+
     //Consultar todas las reservas del cliente
     public List<Reserva> listarPorCliente(Usuario cliente) {
         return repo.findByClienteOrderByClaseFechaAsc(cliente);
@@ -131,6 +136,23 @@ public class ReservaService {
         //Comprobar que no haya pasado más de los 15 minutos
         if (LocalDateTime.now().isAfter(limiteCancelacion)){
             throw new IllegalArgumentException("Ya pasaron los 15 minutos permitidos para cancelar");
+        }
+
+        //Cambiar el estado de la reserva
+        reserva.setEstado(EstadoReserva.CANCELADA);
+        repo.save(reserva);
+    }
+
+    //El entrenador puede cancelar una reserva de un cliente
+    @Transactional 
+    public void cancelarPorEntrenador(Long id) {
+
+        //Buscar la reserva por su ID
+        Reserva reserva = repo.findById(id).orElseThrow(() -> new IllegalArgumentException("Reserva no encontrada"));
+
+        //Comprobar que la reserva este activa
+        if (reserva.getEstado() != EstadoReserva.ACTIVA) {
+            throw new IllegalArgumentException("La reserva ya esta cancelada");
         }
 
         //Cambiar el estado de la reserva
