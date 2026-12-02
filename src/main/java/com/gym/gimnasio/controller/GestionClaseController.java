@@ -123,6 +123,23 @@ public class GestionClaseController {
         }
     }
 
+    //Cancelar una clase desde gestion de clases
+    @PostMapping("/{id}/cancelar")
+    public String cancelar(@PathVariable Long id, RedirectAttributes flash){
+        try{
+
+            //Cancelar la clase y reservas activas de esa clase
+            service.cancelar(id);
+            flash.addFlashAttribute("mensaje", "La clase y sus reservas activas fueron canceladas correctamente");
+
+        }catch (IllegalArgumentException e){
+
+            //Mostrar mensaje por si ocurre algun error
+            flash.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/clases";
+    }
+
 
 
 }

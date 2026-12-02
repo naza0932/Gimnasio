@@ -5,6 +5,7 @@ import com.gym.gimnasio.model.Usuario;
 import com.gym.gimnasio.service.ClaseService;
 import com.gym.gimnasio.service.ReservaService;
 import com.gym.gimnasio.service.UsuarioService;
+import com.gym.gimnasio.model.EstadoReserva;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -94,5 +95,45 @@ public class ReservaController {
         //Consultar todas las reservas del cliente
         model.addAttribute("reservas", service.listarPorCliente(cliente));
         return "mis-reservas";
+    }
+
+    //Mostrar al ENTRENADOR el apartado de administración de reservas
+    @GetMapping("/administrar")
+    public String administrar(@RequestParam(required = false) Long claseId, @RequestParam(required = false) EstadoReserva estado, Model model) {
+
+        //Consultar todas las clases para el filtro
+        model.addAttribute("clases", claseService.listar());
+
+        //Enviar los estados disponibles
+        model.addAttribute("estados", EstadoReserva.values());
+
+        //Guardar los filtros seleccionados 
+        model.addAttribute("claseSeleccionada", claseId);
+        model.addAttribute("estadoSeleccionado", estado);
+
+        //Consultar las reservas segun los filtros seleccionados
+        if (claseId != null && estado != null) {
+
+            //Filtrar por clase y estado
+            Clase clase = claseService.buscarPorId(claseId);
+            model.addAttribute("reservas", service.listarPorClaseYEstado(clase, estado));
+
+        } else if (claseId != null) {
+
+            //Filtrar solamente por clase
+            Clase clase = claseService.buscarPorId(claseId);
+            model.addAttribute("reservas", service.listarPorClase(clase));
+
+        } else if (estado != null) {
+
+            //Filtrar solamente por estado
+            model.addAttribute("reservas", service.listarPorEstado(estado));
+        } else {
+
+            //Consultar todas las reservas si no hay filtro
+            model.addAttribute("reservas", service.listarTodas());
+        }
+       
+        return "administrar-reservas";
     }
 }

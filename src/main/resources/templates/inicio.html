@@ -73,6 +73,17 @@
                 </div>
             </div>
 
+            <!--Opcion para administrar las reservas de los clientes-->
+            <div class="col-md-6 mb-3" sec:authorize="hasRole('ENTRENADOR')">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Gestión de reservas</h5>
+                        <p class="card-text">Consultar y administrar las reservas realizadas por los clientes</p>
+                        <a th:href="@{/reservas/administrar}" class="btn btn-primary">Administrar reservas</a>
+                    </div>
+                </div>
+            </div>
+
             <!--Opción para que los clientes puedan ver las clases-->
             <div class="col-md-6 mb-3" sec:authorize="hasRole('CLIENTE')">
                 <div class="card shadow-sm">

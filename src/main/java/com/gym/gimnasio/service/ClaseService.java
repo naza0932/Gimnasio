@@ -10,9 +10,11 @@ import java.util.List;
 public class ClaseService {
 
     private final ClaseRepository repo;
+    private final ReservaService reservaService;
 
-    public ClaseService(ClaseRepository repo){
+    public ClaseService(ClaseRepository repo, ReservaService reservaService){
         this.repo = repo;
+        this.reservaService = reservaService;
     }
 
     //Listar todas las clases
@@ -96,6 +98,28 @@ public class ClaseService {
         }
 
         return repo.save(existente);
+    }
+
+
+    //Cancelar una clase y sus reservas activas
+    @Transactional 
+    public void cancelar(Long id){
+
+        //Buscar la clase que se quiere cancelar
+        Clase clase = buscarPorId(id);
+
+        //Comprobar si la clase ya fue cancelada
+        if (clase.isCancelada()) {
+            throw new IllegalArgumentException("Esta clase ya fue cancelada");
+        }
+
+        //Marcar la clase como cancelada
+        clase.setCancelada(true);
+        repo.save(clase);
+
+        //Cancelar todas las reservas activas de la clase
+        reservaService.cancelarReservasDeClase(clase);
+    
     }
 
     

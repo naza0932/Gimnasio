@@ -57,10 +57,19 @@
                 <td th:text="${cuposOcupados.get(clase.id)}"></td>
                 <td th:text="${clase.capacidad - cuposOcupados.get(clase.id)}"></td>
 
+                <!--Accciones solo para ENTRENADOR-->
                 <td sec:authorize="hasRole('ENTRENADOR')">
                     <a th:href="@{/clases/{id}/editar(id=${clase.id})}" class="btn btn-primary btn-sm">
                         Editar
                     </a>
+
+                    <!--Boton para cancelar clases que esten activas-->
+                    <form th:if="${!clase.cancelada}" th:action="@{/clases/{id}/cancelar(id=${clase.id})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger btn-sm">Cancelar clase</button>
+                    </form>
+
+                    <!--Mostrar el estado si la clase se cancelo-->
+                    <span th:if="${clase.cancelada}" class="badge bg-danger">Cancelada</span>
                 </td>
 
                 <td sec:authorize="hasRole('CLIENTE')">

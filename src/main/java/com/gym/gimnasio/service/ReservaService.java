@@ -38,6 +38,21 @@ public class ReservaService {
         return repo.findByClienteOrderByClaseFechaAsc(cliente);
     }
 
+    //Consultar todas las reservas como ENTRENADOR
+    public List<Reserva> listarTodas() {
+        return repo.findAll();
+    }
+
+    //Consultar reservas filtradas por estado
+    public List<Reserva> listarPorEstado(EstadoReserva estado) {
+        return repo.findByEstado(estado);
+    }
+
+    //Consultar reservas de una clase según su estado
+    public List<Reserva> listarPorClaseYEstado(Clase clase, EstadoReserva estado) {
+        return repo.findByClaseAndEstado(clase, estado);
+    }
+
     //Registrar una reserva
     @Transactional 
     public Reserva crear(Usuario cliente, Clase clase) {
@@ -158,6 +173,20 @@ public class ReservaService {
         //Cambiar el estado de la reserva
         reserva.setEstado(EstadoReserva.CANCELADA);
         repo.save(reserva);
+    }
+
+    //Cancelar todas las reservas activas de una clase
+    @Transactional 
+    public void cancelarReservasDeClase(Clase clase) {
+
+        //Consultar las reservas activas de la clase
+        List<Reserva> reservas = listarActivasPorClase(clase);
+
+        //Cambiar el estado de cada reserva a cancelada
+        for (Reserva reserva : reservas) {
+            reserva.setEstado(EstadoReserva.CANCELADA);
+            repo.save(reserva);
+        }
     }
     
 }

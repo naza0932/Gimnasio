@@ -41,8 +41,8 @@ public class SecurityConfig {
               //Registrar los pagos y consultar clientes morosos solo puede tenerlo ENTRENADOR
              .requestMatchers("/pagos/nuevo", "/pagos/guardar", "/pagos/morosos").hasRole("ENTRENADOR")
 
-             //Crear y editar clases requiere ser ENTRENADOR
-             .requestMatchers("/clases/nueva", "/clases/guardar", "/clases/*/editar", "/clases/*/actualizar").hasRole("ENTRENADOR")
+             //Crear, editar y cancelarclases requiere ser ENTRENADOR
+             .requestMatchers("/clases/nueva", "/clases/guardar", "/clases/*/editar", "/clases/*/actualizar", "/clases/*/cancelar").hasRole("ENTRENADOR")
 
              //Los usuarios autenticados pueden consultar las clases
              .requestMatchers("/clases/**").authenticated()
