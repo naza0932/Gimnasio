@@ -91,22 +91,14 @@ public class ReservaService {
 
         }
 
-        //Consultar las reservas activas del cliente
-        List<Reserva> reservasCliente = repo.findByClienteAndEstado(cliente, EstadoReserva.ACTIVA);
+        //Consultar si las reservas del cliente se traslapan con la clase que quiere reservar
+        List<Reserva> reservasTraslapadas = repo.buscarReservasTraslapadas(cliente, EstadoReserva.ACTIVA, clase.getFecha(), clase.getHoraInicio(), clase.getHoraFin());
 
         //Comprobar si el cliente tiene otra clase en el mismo horario
-        for (Reserva reservaExistente : reservasCliente){
+        if(!reservasTraslapadas.isEmpty()) {
 
-            Clase otraClase = reservaExistente.getClase();
+            throw new IllegalArgumentException("Ya tiene otra reserva en ese horario!");
 
-            //Comprobar que la clase sea en la misma fecha
-            if (clase.getFecha().equals(otraClase.getFecha())){
-
-                //Comprobar si los horarios chocan (superponen)
-                if (clase.getHoraInicio().isBefore(otraClase.getHoraFin()) && clase.getHoraFin().isAfter(otraClase.getHoraInicio())) {
-                    throw new IllegalArgumentException("Ya tiene otra reserva en ese horario");
-                }
-            }
         }
 
         //Consultar las reservas activas de la clase

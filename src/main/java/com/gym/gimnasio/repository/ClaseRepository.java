@@ -16,5 +16,8 @@ public interface ClaseRepository extends JpaRepository<Clase, Long>{
     //Buscar la clase por fecha
     List<Clase> findByFecha(LocalDate fecha);
 
+    //Buscar las clases activas del ENTRENADOR con fecha determinada
+    List<Clase> findByEntrenadorAndFechaAndCanceladaFalse(Usuario entrenador, LocalDate fecha);
+
     
 }

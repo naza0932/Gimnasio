@@ -5,6 +5,10 @@ import com.gym.gimnasio.model.Clase;
 import com.gym.gimnasio.model.Usuario;
 import com.gym.gimnasio.model.EstadoReserva;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
@@ -26,6 +30,14 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
     //Consultar reservas segun el estado
     List<Reserva> findByEstado(EstadoReserva estado);
-
+    
+    //Buscar reservas del cliente que se traslapan en una fecha
+    @Query("SELECT r FROM Reserva r " + 
+    "WHERE r.cliente = :cliente " + 
+    "AND r.estado = :estado " + 
+    "AND r.clase.fecha = :fecha " + 
+    "AND r.clase.horaInicio < :horaFin " + 
+    "AND r.clase.horaFin > :horaInicio")
+    List<Reserva> buscarReservasTraslapadas(@Param("cliente") Usuario cliente, @Param("estado") EstadoReserva estado, @Param("fecha") LocalDate fecha, @Param("horaInicio") LocalTime horaInicio, @Param("horaFin") LocalTime horaFin);
     
 }

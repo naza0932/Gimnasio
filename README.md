@@ -46,6 +46,31 @@
 - Reserva de clases por parte de los clientes
 - Validación de reservas duplicadas y capacidad máxima
 
+
+# Funcionalidades del segundo avance del proyecto
+# Módulo 4: Gestión de pagos y membresía
+
+- El administrador registra pagos de membresía del cliente, con su fecha de pago, monto y el periodo cubierto
+- Validaciones de pago, como monto mayor a cero, fecha de vencimiento posterior a la fecha de pago y cliente activo
+- Determinar automáticamente si el cliente es moroso o esta al día
+- Los clientes morosos pueden ver clases, pero no pueden reservar
+- El cliente puede ver su estado de pago y su historial 
+- El administrador puede consultar el listado de clientes morosos
+
+# Módulo 5: Gestión de reservas
+# Reglas
+- El sistema tiene reglas implementadas, siendo las siguientes:
+
+**R1: Solo los clientes que s encuentran al día pueden realizar reservas**
+**R2: No se puede realizar una reserva cuando la clase ya alcanzo los cupos maximos**
+**R3: No se puede reservas clases finalizadas o canceladas**
+**R4: El cliente no puede tener dos reservas activas en horarios iguales (horarios traslapados)**
+**R5: El cliente no puede tener dos reservas activas de la clase que ya reservo**
+**R6: Las reservas tienen el estado activa y cancelada, si se cancela una reserva solo cambia su estado para conservar el registro**
+**R7: El cliente puede cancelar la reserva de su clase hasta 15 minutos después del inicio de la clase, si se pase de los 15 minutos no puede cancelar**
+**R8: El entrenador puede cancelar las reservas sin limite de tiempo**
+**R9: Si el entrenador cancela una clase, las reservas activas de dicha clase pasan al estado cancelada**
+
 # Requisitos para poder ejecutar el avance
 
 - Java 23
@@ -81,10 +106,25 @@ http://localhost:8080
 **Correo: maria@prueba.com**
 **Contraseña: maria123**
 
-- Entrar como cliente:
+- Entrar como cliente no moroso:
 
 **Correo: carlosmax@prueba.com**
 **Contraseña: carlos1234**
+
+Entrar como cliente moroso:
+**Correo: sare@prueba.com**
+**Constraseña: sareth123**
+
+# Casos de prueba 
+
+**C1: Cliente moroso intenta matricularse: se rechaza y muestra mensaje de morosidad, (se usa a sare@prueba.com)**
+**C2: Se registra un pago al cliente moroso: el cliente pasa estar al día y puede matricular, (se usa a sare@prueba.com)**
+**C3: El cliente intenta matricular a una clase llena: se rechaza por falta de espacio**
+**C4: El cliente intenta matricular en una clase que finalizo: se rechaza**
+**C5: El cliente intenta matricular en dos clases con horario traslapado: se rechaza la segunda reserva**
+**C6: El cliente cancela antes del limite de 15 minutos: la reserva se cancela y el cupo disponible aumenta en 1**
+**C7: El cliente intenta cancelar después del limite: se rechaza**
+**C8: El administrador cancela al reserva de un cliente: la reserva se cancela y se puede ver en el historial del cliente**
 
 # Repositorio en GitHub
 https://github.com/naza0932/Gimnasio

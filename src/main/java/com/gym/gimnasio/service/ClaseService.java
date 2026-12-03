@@ -43,7 +43,7 @@ public class ClaseService {
         clase.setHoraFin(clase.getHoraInicio().plusHours(1));
 
         //Buscar las clases que tiene el entrenador en esa fecha
-        List<Clase> clases = repo.findByEntrenadorAndFecha(clase.getEntrenador(), clase.getFecha());
+        List<Clase> clases = repo.findByEntrenadorAndFechaAndCanceladaFalse(clase.getEntrenador(), clase.getFecha());
 
         //Comprobar que no existe horarios superpuestos
         for(Clase existente : clases){
@@ -81,7 +81,7 @@ public class ClaseService {
         existente.setHoraFin(existente.getHoraInicio().plusHours(1));
 
         //Buscar la clase del entrenador en esa fecha
-        List<Clase> clases = repo.findByEntrenadorAndFecha(existente.getEntrenador(), existente.getFecha());
+        List<Clase> clases = repo.findByEntrenadorAndFechaAndCanceladaFalse(existente.getEntrenador(), existente.getFecha());
 
         //Comprobar que no existe horario superpuestos
         for (Clase otraClase : clases){
