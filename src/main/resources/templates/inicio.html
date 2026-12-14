@@ -73,6 +73,17 @@
                 </div>
             </div>
 
+            <!--Opcion para consultar el reporte de clases-->
+            <div class="col-md-6 mb-3" sec:authorize="hasRole('ENTRENADOR')">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Reporte de clases</h5>
+                        <p class="card-text">Consultar las clases, matriculados y cancelaciones por período</p>
+                        <a th:href="@{/reportes/clases}" class="btn btn-primary">Ver reporte</a>
+                    </div>
+                </div>
+            </div>
+
             <!--Opcion para administrar las reservas de los clientes-->
             <div class="col-md-6 mb-3" sec:authorize="hasRole('ENTRENADOR')">
                 <div class="card shadow-sm">

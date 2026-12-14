@@ -1,10 +1,16 @@
 package com.gym.gimnasio.service;
 
 import com.gym.gimnasio.model.Clase;
+import com.gym.gimnasio.model.Usuario;
+import com.gym.gimnasio.model.ReporteClase;
+import com.gym.gimnasio.model.Reserva;
+import com.gym.gimnasio.model.EstadoReserva;
 import com.gym.gimnasio.repository.ClaseRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
+import java.time.LocalDate;
+import java.util.ArrayList;
 
 @Service
 public class ClaseService {
@@ -20,6 +26,45 @@ public class ClaseService {
     //Listar todas las clases
     public List<Clase> listar(){
         return repo.findAll();
+    }
+
+    //Buscar clases dentro de un rango de fechas
+    public List<Clase> listarPorRangoFechas(LocalDate fechaInicio, LocalDate fechaFin){
+        return repo.findByFechaBetweenOrderByFechaAscHoraInicioAsc(fechaInicio, fechaFin);
+    }
+
+    //Generar el reporte de clases por rango de fechas con los datos
+    public List<ReporteClase> generarReporte(LocalDate fechaInicio, LocalDate fechaFin){
+
+        //Buscar las clases que se encuentran dentro del rango de fechas
+        List<Clase> clases = listarPorRangoFechas(fechaInicio, fechaFin);
+
+        //Lista para guardar los resultados del reporte
+        List<ReporteClase> reportes = new ArrayList<>();
+
+        //Recorrer cada clase encontrada
+        for (Clase clase : clases){
+
+            //Consultar las reservas activas de la clase
+            List<Reserva> activas = reservaService.listarPorClaseYEstado(clase, EstadoReserva.ACTIVA);
+
+            //Consultar las reservas canceladas de la clase
+            List<Reserva> canceladas = reservaService.listarPorClaseYEstado(clase, EstadoReserva.CANCELADA);
+
+            //Crear lista con los clientes matriculados
+            List<Usuario> clientes = new ArrayList<>();
+
+            //Obtener el cliente de cada reserva activa
+            for (Reserva reserva : activas){
+                clientes.add(reserva.getCliente());
+            }
+
+            //Guardar los datos de la clase en el reporte
+            ReporteClase datos = new ReporteClase(clase, activas.size(), canceladas.size(), clientes);
+            reportes.add(datos);
+        }
+
+        return reportes;
     }
 
     //Buscar una clase por ID

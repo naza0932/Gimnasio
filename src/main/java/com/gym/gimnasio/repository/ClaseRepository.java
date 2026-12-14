@@ -19,5 +19,10 @@ public interface ClaseRepository extends JpaRepository<Clase, Long>{
     //Buscar las clases activas del ENTRENADOR con fecha determinada
     List<Clase> findByEntrenadorAndFechaAndCanceladaFalse(Usuario entrenador, LocalDate fecha);
 
+    //Buscar las clases que se encuentran entre dos fechas
+    List<Clase> findByFechaBetweenOrderByFechaAscHoraInicioAsc(LocalDate fechaInicio, LocalDate fechaFin);
+
+    
+
     
 }
