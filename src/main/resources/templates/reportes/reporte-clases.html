@@ -37,6 +37,28 @@
         </div>
     </form>
 
+    <!--Boton para descargar el reporte en excel-->
+    <div th:if="${reportes != null}" class="mb-3">
+        <form th:action="@{/reportes/clases/excel}" method="get">
+
+            <input type="hidden" name="fechaInicio" th:value="${fechaInicio}">
+            <input type="hidden" name="fechaFin" th:value="${fechaFin}">
+
+            <button type="submit" class="btn btn-success">Descargar Excel</button>
+        </form>
+    </div>
+
+    <!--Boton para descargar el reporte en pdf-->
+    <div th:if="${reportes != null}" class="mb-3">
+        <form th:action="@{/reportes/clases/pdf}" method="get">
+
+            <input type="hidden" name="fechaInicio" th:value="${fechaInicio}">
+            <input type="hidden" name="fechaFin" th:value="${fechaFin}">
+
+            <button type="submit" class="btn btn-danger">Descargar PDF</button>
+        </form>
+    </div>
+
     <!--Tabla con los resultados del reporte-->
     <div th:if="${reportes !=null}">
 
