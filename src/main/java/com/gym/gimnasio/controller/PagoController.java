@@ -87,8 +87,8 @@ public class PagoController {
     @GetMapping("/morosos")
     public String morosos(Model model) {
 
-        //Enviar la lista de clientes morosos
-        model.addAttribute("clientes", service.listarMorosos());
+        //Enviar los datos del reporte de clientes morosos
+        model.addAttribute("reporte", service.generarReporteMorosos());
         return "morosos"; 
     }
 

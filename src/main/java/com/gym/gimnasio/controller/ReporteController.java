@@ -2,6 +2,8 @@ package com.gym.gimnasio.controller;
 
 import com.gym.gimnasio.model.ReporteClase;
 import com.gym.gimnasio.service.ClaseService;
+import com.gym.gimnasio.service.PagoService;
+import com.gym.gimnasio.model.ReporteMoroso;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,6 +25,8 @@ import com.lowagie.text.DocumentException;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
+import com.lowagie.text.pdf.PdfPCell;
+import com.lowagie.text.Element;
 
 //Controlador para generar los reportes del gimnasio
 @Controller
@@ -30,10 +34,12 @@ public class ReporteController {
 
     
     private final ClaseService claseService;
+    private final PagoService pagoService;
 
     //Constructor para recibir el servicio
-    public ReporteController(ClaseService claseService) {
+    public ReporteController(ClaseService claseService, PagoService pagoService) {
         this.claseService = claseService;
+        this.pagoService = pagoService;
     }
 
     //Mostrar la pantalla del reporte de clases
@@ -133,19 +139,29 @@ public class ReporteController {
 
             //Recorrer los clientes de la clase
             for (int i = 0; i < reporte.getClientesMatriculados().size(); i++) {
-                clientes += reporte.getClientesMatriculados().get(i).getNombre()
-                + "- Cedula:"
-                + reporte.getClientesMatriculados().get(i).getCedula();
 
-                //Se separe los clientes cuando hay mas de uno
+                //Agregar nombre y cedula de cada cliente
+                clientes += reporte.getClientesMatriculados().get(i).getNombre()
+                + " - Cédula: ("
+                + reporte.getClientesMatriculados().get(i).getCedula()
+                + ")";
+
+                //Se separe los clientes en una linea diferente
                 if (i < reporte.getClientesMatriculados().size() - 1) {
-                    clientes += ", ";
+                    clientes += "\n";
                 }
 
             }
             //Se agrega los clientes a la ultima columna
-            fila.createCell(9).setCellValue(clientes);
+            Cell celdaClientes = fila.createCell(9);
+            celdaClientes.setCellValue(clientes);
 
+            //Hace que el texto se muestre en varias lineas
+            CellStyle estilo = libro.createCellStyle();
+            estilo.setWrapText(true);
+            celdaClientes.setCellStyle(estilo);
+
+            //Pasar a la siguiente fila
             numeroFila++;
         }
 
@@ -236,23 +252,26 @@ public class ReporteController {
                 tabla.addCell(String.valueOf(reporte.getMatriculados()));
                 tabla.addCell(String.valueOf(reporte.getCancelaciones()));
 
-                //Preprar la lista de clientes matriculados
-                String clientes = "";
+                //Crear la celda para mostrar los clientes matriculados
+                PdfPCell celdaClientes = new PdfPCell();
+                celdaClientes.setPadding(5);
+                celdaClientes.setVerticalAlignment(Element.ALIGN_MIDDLE);
 
                 //Recorrer los clientes de la clase
                 for (int i = 0; i < reporte.getClientesMatriculados().size(); i++) {
-                    clientes += reporte.getClientesMatriculados().get(i).getNombre()
-                    + "- Cedula:"
-                    + reporte.getClientesMatriculados().get(i).getCedula();
 
-                    //Se separe los clientes cuando hay mas de uno
-                    if (i < reporte.getClientesMatriculados().size() - 1) {
-                        clientes += ", ";
-                    }
+                    //Agregar el nombre y la cedula del cliente
+                    String cliente = reporte.getClientesMatriculados().get(i).getNombre()
+                    + " - Cédula: ("
+                    + reporte.getClientesMatriculados().get(i).getCedula()
+                    + ")";
+
+                    //Se agrega cada cliente en una linea diferente
+                    celdaClientes.addElement(new Paragraph(cliente));
 
                 }
-                //Se agrega los clientes a la ultima columna
-                tabla.addCell(clientes);
+                //Agregar la celda a la tabla
+                tabla.addCell(celdaClientes);
             }
 
             //Agregar la tabla al documento
@@ -268,6 +287,108 @@ public class ReporteController {
             documento.close();
         }
     }
+
+    //Descargar el reporte de los clientes morosos en pdf
+    @GetMapping("/reportes/morosos/pdf")
+    public void descargarPDFMorosos(HttpServletResponse response) throws IOException {
+
+        //Obtener los datos de los clientes que estan morosos
+        List<ReporteMoroso> reportes = pagoService.generarReporteMorosos();
+
+        //Crear el documento pdf en horizontal
+        Document documento = new Document(PageSize.A4.rotate());
+
+        //Dejar espacio en los bordes de la pagina
+        documento.setMargins(35, 35, 40, 40);
+
+        try{
+
+            //Se prepara el archivo pdf para descargarlo
+            response.setContentType("application/pdf");
+            response.setHeader("Content-Disposition", "attachment; filename=reporte-morosos.pdf");
+
+            //Crear el archivo pdf
+            PdfWriter.getInstance(documento, response.getOutputStream());
+
+            //Abrir el documento
+            documento.open();
+
+            //Se agrega el titulo del reporte
+            Paragraph titulo = new Paragraph("Reporte de Clientes Morosos");
+            titulo.setSpacingAfter(10);
+            documento.add(titulo);
+
+            //Agregar la fecha del reporte
+            Paragraph fecha = new Paragraph("Fecha del reporte: " +  LocalDate.now());
+            fecha.setSpacingAfter(20);
+            documento.add(fecha);
+
+            //Crear la tabla con las columnas del reporte
+            PdfPTable tabla = new PdfPTable(5);
+
+            //Distribuir el espacio entre las columnas
+            tabla.setWidthPercentage(100);
+            tabla.setWidths(new float[]{1.5f, 1.8f, 2.8f, 2f, 1.5f});
+
+            //Agregar espacio dentro de las celdas
+            tabla.getDefaultCell().setPadding(8);
+            tabla.getDefaultCell().setVerticalAlignment(Element.ALIGN_MIDDLE);
+
+            //Se agrega los encabezados
+            tabla.addCell("Cedula");
+            tabla.addCell("Nombre");
+            tabla.addCell("Contacto");
+            tabla.addCell("Fecha vencimiento");
+            tabla.addCell("Dias de atraso");
+
+            //Recorrer los clientes morosos
+            for (ReporteMoroso reporte : reportes){
+
+                //Se agregan los datos de los clientes
+                tabla.addCell(reporte.getCliente().getCedula());
+                tabla.addCell(reporte.getCliente().getNombre());
+
+                //Separar el correo y telefono en la columna de contacto
+                PdfPCell celdaContacto = new PdfPCell();
+                celdaContacto.setPadding(8);
+                celdaContacto.setVerticalAlignment(Element.ALIGN_MIDDLE);
+                
+                //Agregar el correo y el telefono en lineas separadas
+                celdaContacto.addElement(new Paragraph(reporte.getCliente().getEmail()));
+                celdaContacto.addElement(new Paragraph("Telefono: " + reporte.getCliente().getTelefono()));
+                
+                //Agregar la celda a la tabla
+                tabla.addCell(celdaContacto);
+
+                //Comprobar si el cliente tiene pagos registrados
+                if (reporte.getFechaVencimiento() != null) {
+
+                    tabla.addCell(reporte.getFechaVencimiento().toString());
+                    tabla.addCell(String.valueOf(reporte.getDiasAtraso()));
+
+
+                } else {
+
+                    tabla.addCell("Sin pagos registrados");
+                    tabla.addCell("No aplica");
+                }
+            }
+
+            //Agregar la tabla al documento
+            documento.add(tabla);
+
+        } catch (DocumentException e) {
+
+            //Mostrar error si no se puede crear el pdf
+            throw new IOException("Error al generar el archivo PDF", e);
+        }finally {
+
+            //Cerrar el documento
+            documento.close();
+        }
+
+    }
+    
       
 
 }

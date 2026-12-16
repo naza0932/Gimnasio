@@ -28,6 +28,8 @@
                 <th>Cédula</th>
                 <th>Correo electronico</th>
                 <th>Telefono</th>
+                <th>Fecha de vencimiento</th>
+                <th>Días de atraso</th>
                 <th>Estado</th>
             </tr> 
         </thead>
@@ -35,25 +37,40 @@
         <tbody>
 
             <!--Mostrar los clientes morosos-->
-            <tr th:each="cliente : ${clientes}">
-                <td th:text="${cliente.id}"></td>
-                <td th:text="${cliente.nombre}"></td>
-                <td th:text="${cliente.cedula}"></td>
-                <td th:text="${cliente.email}"></td>
-                <td th:text="${cliente.telefono}"></td>
+            <tr th:each="dato : ${reporte}">
+                <td th:text="${dato.cliente.id}"></td>
+                <td th:text="${dato.cliente.nombre}"></td>
+                <td th:text="${dato.cliente.cedula}"></td>
+                <td th:text="${dato.cliente.email}"></td>
+                <td th:text="${dato.cliente.telefono}"></td>
+
+                <!--Mostrar fecha de vencimiento-->
+                <td th:if="${dato.fechaVencimiento != null}" th:text="${dato.fechaVencimiento}"></td>
+
+                <td th:if="${dato.fechaVencimiento == null}">Sin pagos registrados</td>
+
+                <!--Se muestra los dias de atraso-->
+                <td th:if="${dato.diasAtraso != null}" th:text="${dato.diasAtraso}"></td>
+
+                <td th:if="${dato.diasAtraso == null}">No aplica</td>
 
                 <td>
                     <span class="badge bg-danger">Moroso</span>
                 </td>
             </tr>    
 
-            <!--Mnesjae cuando no hay clientes morosos-->
-            <tr th:if="${#lists.isEmpty(clientes)}">
-                <td colspan="6" class="text-center">No hay clientes morosos registrados</td>
+            <!--Mensaje cuando no hay clientes morosos-->
+            <tr th:if="${#lists.isEmpty(reporte)}">
+                <td colspan="8" class="text-center">No hay clientes morosos registrados</td>
             </tr>    
         </tbody>
     </table>
 
+    <!--Boton para descargar el reporte en pdf-->
+    <a th:href="@{/reportes/morosos/pdf}" class="btn btn-danger">Descargar reporte PDF</a>
+
+
+    <!--Boton para volver al inicio-->
     <a th:href="@{/inicio}" class="btn btn-secondary">Volver al inicio</a>
 
 </div>

@@ -4,6 +4,7 @@ import com.gym.gimnasio.model.Pago;
 import com.gym.gimnasio.model.Usuario;
 import com.gym.gimnasio.repository.PagoRepository;
 import com.gym.gimnasio.repository.UsuarioRepository;
+import com.gym.gimnasio.model.ReporteMoroso;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -111,6 +112,46 @@ public class PagoService {
 
         return morosos;
     }
+
+    //Preparar datos para reporte del cliente moroso
+    public List<ReporteMoroso> generarReporteMorosos() {
+
+        //Obtener la lista de clientes morosos
+        List<Usuario> clientes = listarMorosos();
+
+        //Crear la lista con los datos del reporte
+        List<ReporteMoroso> reporte = new ArrayList<>();
+
+        //Recorrer cada cliente moroso
+        for (Usuario cliente : clientes) {
+
+            //Busca el ultimo pago del cliente
+            Optional<Pago> ultimo = ultimoPago(cliente);
+
+            //Comprueba si el cliente tiene pagos registrados
+            if (ultimo.isPresent()) {
+
+                //Obtiene la fecha de vencimiento
+                LocalDate vencimiento = ultimo.get().getFechaVencimiento();
+
+                //Calcular los días de atraso 
+                long dias = LocalDate.now().toEpochDay() - vencimiento.toEpochDay();
+
+                //Agregar los datos al reporte
+                reporte.add(new ReporteMoroso(cliente, vencimiento, dias));
+
+            } else{
+
+                //Si nunca pago se muestra que no tiene fecha ni dias atrasados
+                reporte.add(new ReporteMoroso(cliente, null, null));
+            }
+        }
+
+        //Devolver el reporte completo
+        return reporte;
+    }
+
+   
 
     //Listar los clientes activos para registrar pago
     public List<Usuario> listarClientesActivos() {
