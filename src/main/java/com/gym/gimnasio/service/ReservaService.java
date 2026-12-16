@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Nazareth Alvarado Huete (Cédula: 208540771)
+ * Archivo: ReservaService.java
+ * Descripción: Administra las reservas de clases y sus reglas de creación y cancelación.
+ * Fecha: 16/12/2026
+ */
+
 package com.gym.gimnasio.service;
 
 import com.gym.gimnasio.model.Reserva;
@@ -10,50 +20,98 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.time.LocalDateTime;
 
+/**
+ * Contiene las reglas para registrar, consultar y cancelar reservas de clases.
+ * También comprueba los pagos, horarios y cupos disponibles.
+ */
 @Service
 public class ReservaService {
 
+    //Repositorio para consultar y guardar las reservas
     private final ReservaRepository repo;
     //Servicio para consultar el estado de la membresia
     private final PagoService pagoService;
 
-    //Constructor para recibir los servicios
+    /**
+     * Constructor para recibir los servicios necesarios.
+     *
+     * @param repo repositorio para trabajar con las reservas.
+     * @param pagoService servicio para comprobar el estado de los pagos.
+     */
     public ReservaService(ReservaRepository repo, PagoService pagoService){
         this.repo = repo;
         this.pagoService = pagoService;
     }
 
-    //Consultar las reservas de una clase
+    /**
+     * Consulta todas las reservas de una clase.
+     *
+     * @param clase clase de la que se desean consultar las reservas.
+     * @return lista de reservas de la clase.
+     */
     public List<Reserva> listarPorClase(Clase clase) {
         return repo.findByClase(clase);
     }
 
-    //Consultar solo reservas activas de una clase
+    /**
+     * Consulta únicamente las reservas activas de una clase.
+     *
+     * @param clase clase de la que se desean consultar las reservas.
+     * @return lista de reservas activas.
+     */
     public List<Reserva> listarActivasPorClase(Clase clase) {
         return repo.findByClaseAndEstado(clase, EstadoReserva.ACTIVA);
     }
 
-    //Consultar todas las reservas del cliente
+    /**
+     * Consulta todas las reservas realizadas por un cliente.
+     *
+     * @param cliente cliente del que se desean consultar las reservas.
+     * @return lista de reservas del cliente.
+     */
     public List<Reserva> listarPorCliente(Usuario cliente) {
         return repo.findByClienteOrderByClaseFechaAsc(cliente);
     }
 
-    //Consultar todas las reservas como ENTRENADOR
+    /**
+     * Consulta todas las reservas registradas en el sistema.
+     *
+     * @return lista de todas las reservas.
+     */
     public List<Reserva> listarTodas() {
         return repo.findAll();
     }
 
-    //Consultar reservas filtradas por estado
+    /**
+     * Consulta las reservas según su estado.
+     *
+     * @param estado estado que se desea buscar.
+     * @return lista de reservas con el estado indicado.
+     */
     public List<Reserva> listarPorEstado(EstadoReserva estado) {
         return repo.findByEstado(estado);
     }
 
-    //Consultar reservas de una clase según su estado
+    /**
+     * Consulta las reservas de una clase según su estado.
+     *
+     * @param clase clase de la que se desean consultar las reservas.
+     * @param estado estado de las reservas que se desea buscar.
+     * @return lista de reservas que cumplen con ambos criterios.
+     */
     public List<Reserva> listarPorClaseYEstado(Clase clase, EstadoReserva estado) {
         return repo.findByClaseAndEstado(clase, estado);
     }
 
-    //Registrar una reserva
+    /**
+     * Registra una reserva después de comprobar que se cumplan las reglas.
+     *
+     * @param cliente cliente que desea realizar la reserva.
+     * @param clase clase que el cliente desea reservar.
+     * @return la reserva guardada en la base de datos.
+     * @throws IllegalArgumentException si el cliente no está al día, la clase no está disponible,
+     *                                  existe otra reserva en el mismo horario o no hay cupos.
+     */
     @Transactional 
     public Reserva crear(Usuario cliente, Clase clase) {
 
@@ -109,13 +167,21 @@ public class ReservaService {
             throw new IllegalArgumentException("No hay cupos disponibles para esta clase, lo sentimos");
         }
 
+        //Crear y guardar la nueva reserva
         Reserva reserva = new Reserva(cliente, clase);
 
         return repo.save(reserva);
 
     }
 
-    //Cancelar una reserva realizada por el cliente
+    /**
+     * Cancela una reserva realizada por un cliente.
+     *
+     * @param id identificador de la reserva que se desea cancelar.
+     * @param cliente cliente que solicita la cancelación.
+     * @throws IllegalArgumentException si la reserva no existe, no pertenece al cliente,
+     *                                  ya está cancelada o pasó el límite permitido.
+     */
     @Transactional 
     public void cancelarPorCliente(Long id, Usuario cliente) {
 
@@ -150,7 +216,12 @@ public class ReservaService {
         repo.save(reserva);
     }
 
-    //El entrenador puede cancelar una reserva de un cliente
+    /**
+     * Permite que un entrenador cancele una reserva de un cliente.
+     *
+     * @param id identificador de la reserva que se desea cancelar.
+     * @throws IllegalArgumentException si la reserva no existe o ya está cancelada.
+     */
     @Transactional 
     public void cancelarPorEntrenador(Long id) {
 
@@ -167,7 +238,11 @@ public class ReservaService {
         repo.save(reserva);
     }
 
-    //Cancelar todas las reservas activas de una clase
+    /**
+     * Cancela todas las reservas activas de una clase.
+     *
+     * @param clase clase cuyas reservas se desean cancelar.
+     */
     @Transactional 
     public void cancelarReservasDeClase(Clase clase) {
 

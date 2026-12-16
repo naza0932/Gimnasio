@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Nazareth Alvarado Huete (Cédula: 208540771)
+ * Archivo: PagoService.java
+ * Descripción: Administra los pagos de los clientes y verifica el estado de sus membresías.
+ * Fecha: 16/12/2026
+ */
+
 package com.gym.gimnasio.service;
 
 import com.gym.gimnasio.model.Pago;
@@ -13,7 +23,10 @@ import java.util.Optional;
 import java.time.LocalDate;
 import java.math.BigDecimal;
 
-//Contiene la logica de los pagos y su estado de membresia
+/**
+ * Contiene las reglas para registrar pagos, consultar el historial
+ * y comprobar si los clientes se encuentran al día con su membresía.
+ */
 @Service
 public class PagoService {
 
@@ -21,13 +34,24 @@ public class PagoService {
     private final PagoRepository repo;
     private final UsuarioRepository usuarioRepo;
 
-    //Constructor para recibir los repositorios
+    /**
+     * Constructor para recibir los repositorios necesarios.
+     *
+     * @param repo repositorio para guardar y consultar pagos.
+     * @param usuarioRepo repositorio para buscar clientes.
+     */
     public PagoService(PagoRepository repo, UsuarioRepository usuarioRepo) {
         this.repo = repo;
         this.usuarioRepo = usuarioRepo;
     }
 
-    //Registrar un pago 
+    /**
+     * Registra un pago después de comprobar que los datos sean correctos.
+     *
+     * @param pago información del pago que se desea registrar.
+     * @return el pago guardado en la base de datos.
+     * @throws IllegalArgumentException si el cliente o los datos del pago no son válidos.
+     */ 
     @Transactional
     public Pago crear(Pago pago){
 
@@ -67,17 +91,32 @@ public class PagoService {
        
     }
 
-    //Se contulta el historial de pagos de un cliente
+    /**
+     * Consulta el historial de pagos de un cliente, ordenado del más reciente al más antiguo.
+     *
+     * @param cliente cliente del que se desea consultar el historial.
+     * @return lista de pagos del cliente.
+     */
     public List<Pago> listarPorCliente(Usuario cliente) {
         return repo.findByClienteOrderByFechaPagoDescIdDesc(cliente);
     }
 
-    //Buscar el ultimo pago de un cliente
+    /**
+     * Busca el último pago registrado de un cliente.
+     *
+     * @param cliente cliente del que se desea consultar el último pago.
+     * @return el último pago, si existe.
+     */
     public Optional<Pago> ultimoPago(Usuario cliente) {
         return repo.findFirstByClienteOrderByFechaPagoDescIdDesc(cliente);
     }
 
-    //Comprobar si el cliente esta al día con la membresia
+    /**
+     * Comprueba si un cliente se encuentra al día con su membresía.
+     *
+     * @param cliente cliente que se desea consultar.
+     * @return true si la membresía está vigente o false si está vencida o no tiene pagos.
+     */
     public boolean estaAlDia(Usuario cliente) {
 
         //Buscar el ultimo pago del cliente
@@ -92,7 +131,11 @@ public class PagoService {
         return !LocalDate.now().isAfter(ultimo.get().getFechaVencimiento());
     }
 
-    //Listar los clientes morosos
+    /**
+     * Obtiene los clientes activos que tienen su membresía vencida o no tienen pagos.
+     *
+     * @return lista de clientes morosos.
+     */
     public List<Usuario> listarMorosos() {
 
         //Buscar los clientes que estan activos
@@ -113,7 +156,11 @@ public class PagoService {
         return morosos;
     }
 
-    //Preparar datos para reporte del cliente moroso
+    /**
+     * Prepara la información de los clientes morosos para generar un reporte.
+     *
+     * @return lista con los datos de los clientes morosos.
+     */
     public List<ReporteMoroso> generarReporteMorosos() {
 
         //Obtener la lista de clientes morosos
@@ -153,7 +200,11 @@ public class PagoService {
 
    
 
-    //Listar los clientes activos para registrar pago
+    /**
+     * Obtiene los clientes activos que pueden seleccionarse al registrar un pago.
+     *
+     * @return lista de clientes activos.
+     */
     public List<Usuario> listarClientesActivos() {
         return usuarioRepo.findByRolAndActivoTrue("CLIENTE");
     }

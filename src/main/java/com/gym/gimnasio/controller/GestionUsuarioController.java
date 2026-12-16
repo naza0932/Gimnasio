@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Nazareth Alvarado Huete (Cédula: 208540771)
+ * Archivo: GestionUsuarioController.java
+ * Descripción: Gestiona la consulta, registro y edición de usuarios del sistema.
+ * Fecha: 16/12/2026
+ */
+
 package com.gym.gimnasio.controller;
 
 import com.gym.gimnasio.service.UsuarioService;
@@ -14,6 +24,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+/**
+ * Controlador encargado de gestionar los usuarios del sistema.
+ * Permite consultar, agregar y editar usuarios desde el apartado
+ * de administración del entrenador.
+ */
 @Controller
 @RequestMapping("/usuarios")
 public class GestionUsuarioController {
@@ -21,12 +36,22 @@ public class GestionUsuarioController {
     //Servicio para poder realizar operaciones con los usuarios
     private final UsuarioService service;
 
-    //Constructor para recibir el servicio
+    /**
+     * Constructor para recibir el servicio necesario.
+     *
+     * @param service servicio para consultar y gestionar usuarios.
+     */
     public GestionUsuarioController(UsuarioService service) {
         this.service = service;
     }
 
-    //Mostrar la lista de usuarios registrados
+    /**
+     * Muestra la lista de usuarios registrados y permite buscarlos.
+     *
+     * @param q texto opcional para buscar usuarios.
+     * @param model objeto para enviar información a la vista.
+     * @return nombre de la vista con la lista de usuarios.
+     */
     @GetMapping
     public String listar(@RequestParam(required = false) String q, Model model) {
 
@@ -40,7 +65,12 @@ public class GestionUsuarioController {
         return "usuarios";
     }
 
-    //Mostrar formulario para agregar un usuario
+    /**
+     * Muestra el formulario para agregar un nuevo usuario.
+     *
+     * @param model objeto para enviar información al formulario.
+     * @return nombre de la vista para agregar usuarios.
+     */
     @GetMapping("/nuevo")
     public String nuevo(Model model){
 
@@ -51,7 +81,15 @@ public class GestionUsuarioController {
         return "nuevo-usuario";
     }
 
-    //Guardar el nuevo usuario
+    /**
+     * Guarda un nuevo usuario después de validar sus datos.
+     *
+     * @param usuario información del usuario recibida del formulario.
+     * @param errores resultado de las validaciones del formulario.
+     * @param model objeto para enviar información a la vista.
+     * @param flash objeto para mostrar mensajes después de redirigir.
+     * @return redirección a la lista de usuarios o vista del formulario si hay errores.
+     */
     @PostMapping("/guardar")
     public String guardar(@Valid @ModelAttribute("usuario") Usuario usuario, BindingResult errores, Model model, RedirectAttributes flash){
 
@@ -79,7 +117,13 @@ public class GestionUsuarioController {
         }
     }
 
-    //Mostrar formulario de edición de usuarios
+    /**
+     * Muestra el formulario con los datos del usuario que se desea editar.
+     *
+     * @param id identificador del usuario que se desea editar.
+     * @param model objeto para enviar información al formulario.
+     * @return nombre de la vista de edición de usuarios.
+     */
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Long id, Model model){
 
@@ -96,7 +140,16 @@ public class GestionUsuarioController {
         return "editar-usuario";
     }  
     
-    //Guardar cambios del usuario
+    /**
+     * Guarda los cambios realizados en los datos de un usuario.
+     *
+     * @param id identificador del usuario que se desea actualizar.
+     * @param usuario nuevos datos recibidos del formulario.
+     * @param errores resultado de las validaciones del formulario.
+     * @param model objeto para enviar información a la vista.
+     * @param flash objeto para mostrar mensajes después de redirigir.
+     * @return redirección a la lista de usuarios o vista de edición si hay errores.
+     */
     @PostMapping("/{id}/actualizar")
     public String actualizar(@PathVariable Long id, @Valid @ModelAttribute("usuario") Usuario usuario, BindingResult errores, Model model, RedirectAttributes flash){
 

@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Nazareth Alvarado Huete (Cédula: 208540771)
+ * Archivo: ReservaRepository.java
+ * Descripción: Permite consultar y buscar las reservas realizadas por los clientes.
+ * Fecha: 16/12/2026
+ */
+
 package com.gym.gimnasio.repository;
 
 import com.gym.gimnasio.model.Reserva;
@@ -11,6 +21,10 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
+/**
+ * Repositorio que permite realizar consultas de las reservas en la base de datos.
+ * Incluye búsquedas por cliente, clase, estado y horario.
+ */
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
     //Consultar las reservas de una clase
@@ -31,7 +45,7 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     //Consultar reservas segun el estado
     List<Reserva> findByEstado(EstadoReserva estado);
     
-    //Buscar reservas del cliente que se traslapan en una fecha
+    //Buscar reservas del cliente que se cruzan en otro horario
     @Query("SELECT r FROM Reserva r " + 
     "WHERE r.cliente = :cliente " + 
     "AND r.estado = :estado " + 

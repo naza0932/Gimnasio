@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Nazareth Alvarado Huete (Cédula: 208540771)
+ * Archivo: ReservaController.java
+ * Descripción: Gestiona el registro, cancelación, consulta y administración de reservas.
+ * Fecha: 16/12/2026
+ */
+
 package com.gym.gimnasio.controller;
 
 import com.gym.gimnasio.model.Clase;
@@ -12,34 +22,60 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.ui.Model;
 
+/**
+ * Controlador encargado de gestionar las reservas de clases del gimnasio.
+ * Permite registrar, cancelar y consultar las reservas de los clientes,
+ * así como administrar las reservas desde el apartado del entrenador.
+ */
 @Controller 
 @RequestMapping("/reservas")
 public class ReservaController {
-    
+
+    //Servicios para gestionar las reservas, clases y usuarios
     private final ReservaService service;
     private final ClaseService claseService;
     private final UsuarioService usuarioService;
 
-    //Constructor para recibir servicios
+    /**
+     * Constructor para recibir los servicios necesarios.
+     *
+     * @param service servicio para gestionar las reservas.
+     * @param claseService servicio para consultar las clases.
+     * @param usuarioService servicio para buscar usuarios.
+     */
     public ReservaController(ReservaService service, ClaseService claseService, UsuarioService usuarioService) {
         this.service = service;
         this.claseService = claseService;
         this.usuarioService = usuarioService;
     }
 
-    //Registrar una reserva
+    /**
+     * Registra una reserva para el cliente que inició sesión.
+     *
+     * @param id identificador de la clase que se desea reservar.
+     * @param authentication información del usuario que inició sesión.
+     * @param flash objeto para mostrar mensajes después de redirigir.
+     * @return redirección a la lista de clases.
+     */
     @PostMapping("/guardar/{id}")
     public String guardar(@PathVariable Long id, Authentication authentication, RedirectAttributes flash) {
 
         try {
+            //Buscar la clase seleccionada
             Clase clase = claseService.buscarPorId(id);
+
+            //Obtener el cliente que inicio sesión
             Usuario cliente = usuarioService.buscarPorEmail(authentication.getName());
 
+            //Crear la reserva para el cliente y la clase seleccionada
             service.crear(cliente, clase);
 
+            //Mostrar el mensaje si la reserva se realizo correctamente
             flash.addFlashAttribute("mensaje", "Reserva realizada de manera exitosa!");
 
         }catch (IllegalArgumentException e) {
+
+            //Mostrar el error por el cual no se pudo realizar la reserva
             flash.addFlashAttribute("error", e.getMessage());
         }
 
@@ -47,7 +83,14 @@ public class ReservaController {
 
     }
 
-    //Cancelar una reserva realizada por el cliente
+    /**
+     * Cancela una reserva realizada por el cliente que inició sesión.
+     *
+     * @param id identificador de la reserva que se desea cancelar.
+     * @param authentication información del usuario que inició sesión.
+     * @param flash objeto para mostrar mensajes después de redirigir.
+     * @return redirección a las reservas del cliente.
+     */
     @PostMapping("/{id}/cancelar")
     public String cancelar(@PathVariable Long id, Authentication authentication, RedirectAttributes flash) {
 
@@ -58,6 +101,7 @@ public class ReservaController {
             //Cancelar la reserva
             service.cancelarPorCliente(id, cliente);
 
+            //Mostrar mensaje de confirmación
             flash.addFlashAttribute("mensaje", "Reserva cancelada correctamente!");
 
         }catch (IllegalArgumentException e) {
@@ -68,7 +112,13 @@ public class ReservaController {
         return "redirect:/reservas/mis-reservas";
     }
 
-    //El entrenador puede cancelar una reserva de un cliente
+    /**
+     * Permite al entrenador cancelar una reserva de cualquier cliente.
+     *
+     * @param id identificador de la reserva que se desea cancelar.
+     * @param flash objeto para mostrar mensajes después de redirigir.
+     * @return redirección al apartado de administración de reservas.
+     */
     @PostMapping("/{id}/cancelar-entrenador")
     public String cancelarPorEntrenador(@PathVariable Long id, RedirectAttributes flash) {
 
@@ -85,7 +135,13 @@ public class ReservaController {
         return "redirect:/reservas/administrar";
     }
 
-    //Consultar las reservas del cliente
+    /**
+     * Muestra las reservas del cliente que inició sesión.
+     *
+     * @param authentication información del usuario que inició sesión.
+     * @param model objeto para enviar las reservas a la vista.
+     * @return nombre de la vista con las reservas del cliente.
+     */
     @GetMapping("/mis-reservas")
     public String misReservas(Authentication authentication, Model model) {
 
@@ -97,7 +153,15 @@ public class ReservaController {
         return "mis-reservas";
     }
 
-    //Mostrar al ENTRENADOR el apartado de administración de reservas
+    /**
+     * Muestra las reservas para que el entrenador pueda administrarlas.
+     * Permite filtrar los resultados por clase, estado o ambos.
+     *
+     * @param claseId identificador de la clase seleccionada para filtrar.
+     * @param estado estado de reserva seleccionado para filtrar.
+     * @param model objeto para enviar los datos y filtros a la vista.
+     * @return nombre de la vista de administración de reservas.
+     */
     @GetMapping("/administrar")
     public String administrar(@RequestParam(required = false) Long claseId, @RequestParam(required = false) EstadoReserva estado, Model model) {
 
