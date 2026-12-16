@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Nazareth Alvarado Huete (Cédula: 208540771)
+ * Archivo: Clase.java
+ * Descripción: Representa las clases disponibles en el gimnasio y sus características.
+ * Fecha: 16/12/2026
+ */
+
 package com.gym.gimnasio.model;
 
 import jakarta.persistence.*;
@@ -7,7 +17,10 @@ import jakarta.validation.constraints.Min;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-//Indica que esta clase representa una tabla en la base de datos
+/**
+ * Representa la tabla de clases en la base de datos.
+ * Guarda la información de cada clase, su entrenador, horario y capacidad.
+ */
 @Entity 
 @Table(name = "clases")
 public class Clase {
@@ -50,12 +63,15 @@ public class Clase {
     @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean cancelada = false;
 
-    //Constructor vacío
+    
+    /**
+     * Constructor vacío que permite crear una clase sin asignar sus datos inicialmente.
+     */
     public Clase(){
 
     }
 
-    //Getters y setters, para tener datos de clase y también poder modificar
+    //Getters y setters, permite consultar y modificar los datos de la clase
     public Long getId(){
         return id;
     }

@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Nazareth Alvarado Huete (Cédula: 208540771)
+ * Archivo: UsuarioService.java
+ * Descripción: Contiene las reglas para registrar, buscar, actualizar y desactivar usuarios.
+ * Fecha: 16/12/2026
+ */
+
 package com.gym.gimnasio.service;
 
 import com.gym.gimnasio.model.Usuario;
@@ -7,6 +17,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
+/**
+ * Clase encargada de manejar las reglas de los usuarios.
+ * Permite registrar, buscar, actualizar, desactivar y recuperar contraseñas.
+ */
 @Service
 public class UsuarioService {
 
@@ -16,13 +30,21 @@ public class UsuarioService {
     //Crifrar la contraseña
     private final PasswordEncoder passwordEncoder;
 
-    //Constructor para recibir el repositorio y el cifrador
+    /**
+     * Constructor que recibe el repositorio y la herramienta para proteger contraseñas.
+     * @param repo permite realizar operaciones con usuarios.
+     * @param passwordEncoder permite proteger las contraseñas.
+     */
     public UsuarioService(UsuarioRepository repo, PasswordEncoder passwordEncoder) {
         this.repo = repo;
         this.passwordEncoder = passwordEncoder;
     }
 
-    //Listar usuarios
+    /**
+     * Busca todos los usuarios o filtra por nombre.
+     * @param q nombre que se desea buscar.
+     * @return lista de usuarios encontrados.
+     */
     public List<Usuario> listar(String q) {
 
         //Si no se escribe nada, solo se van a mostrar todos los usuarios
@@ -33,20 +55,38 @@ public class UsuarioService {
         return repo.findByNombreIgnoreCaseContaining(q);
     }
 
-    //Buscar usuario por ID
+    /**
+     * Busca un usuario por su identificador.
+     * @param id número que identifica al usuario.
+     * @return usuario encontrado.
+     * @throws IllegalArgumentException si el usuario no existe.
+     */
     public Usuario buscarPorId(Long id) {
 
         return repo.findById(id).
                  orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado" + id));
     }
 
-    //Buscar usuario por correo
+    /**
+     * Busca un usuario por su correo electrónico.
+     *
+     * @param email correo electrónico del usuario.
+     * @return usuario encontrado.
+     * @throws IllegalArgumentException si el usuario no existe.
+     */
     public Usuario buscarPorEmail(String email) {
         return repo.findByEmail(email)
                  .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado:" + email));
     }
 
-    //Crear usuario
+    /**
+     * Registra un usuario nuevo y protege su contraseña antes de guardarla.
+     *
+     * @param usuario datos del usuario que se desea registrar.
+     * @return usuario guardado en la base de datos.
+     * @throws IllegalArgumentException si el correo o la cédula ya existen,
+     * o si la contraseña no cumple con los requisitos.
+     */
     @Transactional
     public Usuario crear(Usuario usuario){
 
@@ -76,8 +116,16 @@ public class UsuarioService {
 
     }
 
-
-    //Actualizar usuarios
+    /**
+     * Actualiza los datos de un usuario.
+     * Comprueba que el correo y la cédula no estén registrados por otra persona.
+     *
+     * @param id número que identifica al usuario que se desea actualizar.
+     * @param datos nuevos datos del usuario.
+     * @return usuario con los datos actualizados.
+     * @throws IllegalArgumentException si el usuario no existe,
+     * el correo o la cédula ya están registrados, o la nueva contraseña no cumple los requisitos.
+     */
     @Transactional
     public Usuario actualizar(Long id, Usuario datos){
 
@@ -121,7 +169,16 @@ public class UsuarioService {
         return repo.save(existente);
     }
 
-    //Actualiza el perfil de cliente
+    /**
+     * Actualiza los datos personales del perfil de un cliente.
+     * No modifica el correo electrónico ni el rol del usuario.
+     *
+     * @param id número que identifica al usuario.
+     * @param datos nuevos datos personales.
+     * @return usuario con el perfil actualizado.
+     * @throws IllegalArgumentException si el usuario no existe,
+     * la cédula ya pertenece a otra persona o la nueva contraseña no cumple los requisitos.
+     */
     @Transactional 
     public Usuario actualizarPerfil(Long id, Usuario datos) {
 
@@ -155,7 +212,12 @@ public class UsuarioService {
 
     }
 
-    //Desactivar usuario
+    /**
+     * Desactiva la cuenta de un usuario sin eliminarlo de la base de datos.
+     *
+     * @param id número que identifica al usuario.
+     * @throws IllegalArgumentException si el usuario no existe.
+     */
     @Transactional
     public void desactivar(Long id) {
         //Buscar el usuario
@@ -165,12 +227,25 @@ public class UsuarioService {
         repo.save(usuario);
     }
 
-    //Listar entrenadores activos
+    /**
+     * Busca los entrenadores que tienen su cuenta activa.
+     *
+     * @return lista de entrenadores activos.
+     */
     public List<Usuario> listarEntrenadores(){
         return repo.findByRolAndActivoTrue("ENTRENADOR");
     }
 
-    //Recuperar la contraseña del usuario
+    /**
+     * Permite recuperar la contraseña usando el correo y la cédula.
+     * Comprueba que la cuenta esté activa y protege la nueva contraseña.
+     *
+     * @param email correo electrónico del usuario.
+     * @param cedula cédula del usuario.
+     * @param nuevaPassword nueva contraseña que desea utilizar.
+     * @throws IllegalArgumentException si los datos no coinciden,
+     * la cuenta está inactiva o la contraseña no cumple los requisitos.
+     */
     @Transactional 
     public void recuperarPassword(String email, String cedula, String nuevaPassword) {
 

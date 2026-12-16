@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Nazareth Alvarado Huete (Cédula: 208540771)
+ * Archivo: SecurityConfig.java
+ * Descripción: Configura la seguridad, permisos de acceso y inicio de sesión.
+ * Fecha: 16/12/2026
+ */
+
 package com.gym.gimnasio.config;
 
 import org.springframework.context.annotation.Bean;
@@ -7,17 +17,28 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+/**
+ * Clase encargada de configurar la seguridad del sistema, define las rutas públicas,
+ * permisos de los roles CLIENTE y ENTRENADOR.
+ * El inicio y cierre de sesión, así como la protección de las contraseñas.
+ */
 @Configuration
 public class SecurityConfig {
 
-    //Configurar rutas y reglas de seguridad
+    /**
+     * Configura las reglas de acceso a las diferentes rutas del sistema.
+     * 
+     * @param http permite configurar la seguridad web.
+     * @return configuración de seguridad que se aplica a las solicitudes.
+     * @throws Exception si ocurre un error al configurar la seguridad. 
+     */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
 
         http
            .authorizeHttpRequests(auth -> auth
             
-             //Permite el registro y el acceso a la consola H2
+             //Permite el registro, la recuperación de contraseña, los estilos y la consola H2 sin iniciar sesión.
              .requestMatchers("/registro/**", "/recuperar/**","/h2-console/**", "/css/**").permitAll()
 
              //Permite el acceso al login
@@ -76,7 +97,11 @@ public class SecurityConfig {
 
     }
 
-    //Crear el cifrador de contraseñas usando BCrypt
+    /**
+     * Crear el codificador de contraseñas utilizando BCrypt.
+     * Este mecanismo permite guardar las contraseñas protegidas en la base de datos.
+     * @return codificador de contraseñas BCrypt.
+     */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

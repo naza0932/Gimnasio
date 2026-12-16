@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Nazareth Alvarado Huete (Cédula: 208540771)
+ * Archivo: Usuario.java
+ * Descripción: Representa a los usuarios del sistema y guarda sus datos personales.
+ * Fecha: 16/12/2026
+ */
+
 package com.gym.gimnasio.model;
 
 import jakarta.persistence.*;
@@ -6,6 +16,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Pattern;
 
+/**
+ * Representa la tabla de usuarios en la base de datos.
+ * Guarda los datos personales, la contraseña. el rol y el estado de cada usuario.
+ * 
+ */
 @Entity 
 @Table(name = "usuarios")
 public class Usuario {
@@ -47,11 +62,19 @@ public class Usuario {
     @Column(nullable = false)
     private boolean activo = true;
 
-    //Constructor vacío
+    //Constructor vacío que permite crear un usuario sin asignar sus datos inicialmente
     public Usuario() {
     }
 
-    //Constructor de los datos del usuario
+    /**
+     * Constructor que permite crear un usuario con sus datos.
+     * @param nombre nombre del usuario.
+     * @param cedula cedula del usuario.
+     * @param email correo del usuario.
+     * @param telefono teléfono del usuario.
+     * @param password contraseña del usuario.
+     * @param rol el rol indica si es CLIENTE o ENTRENADOR.
+     */
     public Usuario(String nombre, String cedula, String email, String telefono, String password, String rol) {
         this.nombre = nombre;
         this.cedula = cedula;
@@ -61,7 +84,7 @@ public class Usuario {
         this.rol = rol;
     }
 
-    //Getters y Setters
+    //Getters y Setters, permite consultar y modificar los datos del usuario
     public Long getId() {
         return id;
     }
