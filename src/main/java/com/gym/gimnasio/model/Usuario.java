@@ -18,7 +18,7 @@ import jakarta.validation.constraints.Pattern;
 
 /**
  * Representa la tabla de usuarios en la base de datos.
- * Guarda los datos personales, la contraseña. el rol y el estado de cada usuario.
+ * Guarda los datos personales, la contraseña, el rol y el estado de cada usuario.
  * 
  */
 @Entity 

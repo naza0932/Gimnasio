@@ -93,7 +93,7 @@ public class GestionUsuarioController {
     @PostMapping("/guardar")
     public String guardar(@Valid @ModelAttribute("usuario") Usuario usuario, BindingResult errores, Model model, RedirectAttributes flash){
 
-        //Comprobar erroes en los datos ingresados
+        //Comprobar errores en los datos ingresados
         if (errores.hasErrors()) {
             return "nuevo-usuario";
         }

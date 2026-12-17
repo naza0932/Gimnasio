@@ -193,7 +193,7 @@ public class GestionClaseController {
             service.actualizar(id,clase);
 
             //Enviar mensaje de confirmación
-            flash.addFlashAttribute("mensaje", "Clase actualiza correctamente");
+            flash.addFlashAttribute("mensaje", "Clase actualizada correctamente");
             return "redirect:/clases";
 
         }catch (IllegalArgumentException e){

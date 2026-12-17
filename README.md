@@ -1,7 +1,7 @@
 # Sistema de Reserva de Clases de Gimnasio
 
 # Descripción del proyecto 
-- Un sistema web desarrollado utilizando Java y Spring Boot para poder gestionar usuarios, entrenadores y clases de un gimnasio. El sistema permite que se pueda registrar usuarios, iniciar sesión, administrar clientes, gestionar clases y hacer reversas.
+- Un sistema web desarrollado utilizando Java y Spring Boot para poder gestionar usuarios, entrenadores y clases de un gimnasio. El sistema permite que se pueda registrar usuarios, iniciar sesión, administrar clientes, gestionar clases, realizar reservas, pagos de membresía y reportes. Cuenta con dos roles de acceso, ENTRENADOR y CLIENTE, cada uno tiene diferentes permisos y funcionalidades.
 
 # Tecnologías utilizadas
 - Java 23
@@ -13,6 +13,8 @@
 - Thymeleaf
 - Bootstrap 5
 - Maven
+- Apache POI (para exportaciones en Excel)
+- OpenPDF (para exportaciones en PDF)
 
 # Funcionalidades del sistema para el primer avance
 # Módulo 1: Registro e inicio de sesión
@@ -71,6 +73,29 @@
 **R8: El entrenador puede cancelar las reservas sin limite de tiempo**
 **R9: Si el entrenador cancela una clase, las reservas activas de dicha clase pasan al estado cancelada**
 
+# Funcionalidades de la entrega final
+# Módulo 6: Reportes
+- El sistema tiene dos reportes disponibles únicamente para el rol ENTRENADOR.
+
+**Reporte 1: Reporte de clases por rango de fechas**
+- Selección la fecha inicial y fecha final
+- Validación para impedir que la fecha inicial sea posterior a la fecha final
+- Se consulta las clases dentro del rango seleccionado
+- Se visualiza el nombre o tipo de clase, entrenador, fecha y horario
+- Visualización de la capacidad máxima
+- Cantidad de clientes matriculados mediante reservas activas
+- Cantidad de reservas canceladas
+- Lista de clientes matriculados con nombre y cédula
+- Exportación del reporte a Excel (.xlsx)
+- Exportación del reprote a PDF
+
+**Reporte 2: Reporte de clientes morosos**
+- Consulta los clientes morosos a la fecha actual
+- Visualización de cédula, nombre y datos de contacto del cliente
+- Fecha de vencimiento del último pago
+- Cantidad de días de atraso
+- Exportación de reporte a Excel (.xlsx)
+
 # Requisitos para poder ejecutar el avance
 
 - Java 23
@@ -96,6 +121,10 @@ http://localhost:8080
 # Base de datos con H2
 
 - En el proyecto se utilizo H2 como base de datos, la configuración se encuentra en el archivo application.properties, la base de datos está configurada para poder conservar los datos mediante almacenamiento en archivo.
+- La consola de H2 se puede ver mediante:
+http://localhost:8080/h2-console
+
+- La información de conexión se ve mediante el archivo application.properties
 
 # Credenciales para probar el sistema
 
@@ -106,7 +135,7 @@ http://localhost:8080
 **Correo: maria@prueba.com**
 **Contraseña: maria123**
 
-- Entrar como cliente no moroso:
+- Entrar como cliente al día:
 
 **Correo: carlosmax@prueba.com**
 **Contraseña: carlos1234**
@@ -125,8 +154,9 @@ Entrar como cliente moroso:
 **C6: El cliente cancela antes del limite de 15 minutos: la reserva se cancela y el cupo disponible aumenta en 1**
 **C7: El cliente intenta cancelar después del limite: se rechaza**
 **C8: El administrador cancela al reserva de un cliente: la reserva se cancela y se puede ver en el historial del cliente**
+**C10: Se genera un reporte de clases: el entrenador selecciona un rango de fechas, para poder generar el reporte, el sistema muestra la clase del periodo en sus datos correspondientes, matriculados y cancelaciones, además, muestra el boton de exportar el reporte en Excel y PDF**
+**C11: Validación del rango de fechas del reporte: el entrenador selecciona una fecha inicial posterior a la fecha final, por lo tanto, el sistema rechaza el rango de fechas y muestra el mensaje de error correspondiente**
+**C12: Generación del reporte de clientes morosos: el entrenador ingresa a la lista de clientes morosos, el sistema va amostrar los clientes morsos con los datos de contacto, fecha de vencimiento, días atrasado y permite la descarga del reporte en Excel**
 
 # Repositorio en GitHub
 https://github.com/naza0932/Gimnasio
-
-
