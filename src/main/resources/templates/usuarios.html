@@ -1,3 +1,9 @@
+
+<!--
+Vista: Gestión y consulta de usuarios registrados.
+Acceso: ENTRENADOR.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
@@ -8,97 +14,98 @@
 </head>
 <body>
 
-     <!--Barra supereior del sistema-->  
+    <!-- Barra superior del sistema -->
     <nav class="navbar navbar-dark bg-dark px-3">
-        <span class="navbar-brand">Gestion de usuarios</span>
+        <span class="navbar-brand">Gestión de usuarios</span>
         <div class="d-flex align-items-center gap-3">
             <span class="text-white">Hola, <b sec:authentication="name"></b></span>
-             <!--Botón para poder cerrar la sesión-->  
+
+            <!-- Botón para cerrar la sesión -->
             <form th:action="@{/logout}" method="post">
                 <button class="btn btn-outline-light btn-sm">Salir</button>
             </form>
         </div>
     </nav>
 
-<div class="container mt-4">
-     <!--Mensaje del sistema-->  
-    <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
-    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+    <div class="container mt-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">Lista de usuarios</h4>
-        <a th:href="@{/usuarios/nuevo}" class="btn btn-success btn-sm mt-2">Agregar usuario</a>
-        
-        
-        <!--Buscar usuarios por nombre-->  
+        <!-- Mostrar mensajes de éxito o error del sistema -->
+        <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <!-- Título y opciones para administrar los usuarios -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">Lista de usuarios</h4>
+            <a th:href="@{/usuarios/nuevo}" class="btn btn-success btn-sm">Agregar usuario</a>
+            <a th:href="@{/inicio}" class="btn btn-secondary">Volver al inicio</a>
+        </div>
+
+        <!-- Permite buscar usuarios por su nombre -->
         <form th:action="@{/usuarios}" method="get" class="row g-2 mb-3">
-
             <div class="col-md-6">
-                <input type="text" name="q" class="form-control" placeholder="Buscar por nombre" th:value="${q}">
+                <input type="text" name="q" class="form-control"
+                       placeholder="Buscar por nombre" th:value="${q}">
             </div>
-
 
             <div class="col-auto">
                 <button type="submit" class="btn btn-primary">Buscar</button>
                 <a th:href="@{/usuarios}" class="btn btn-secondary">Limpiar</a>
-            </div>    
-        </form>     
-        
-        <a th:href="@{/inicio}" class="btn btn-secondary">Volver al inicio</a>
+            </div>
+        </form>
+
+        <!-- Tabla con la información de los usuarios registrados -->
+        <table class="table table-striped align-middle">
+
+            <!-- Encabezados de las columnas -->
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Cédula</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <!-- Recorrer y mostrar los usuarios registrados -->
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.id}"></td>
+                    <td th:text="${u.nombre}"></td>
+                    <td th:text="${u.cedula}"></td>
+                    <td th:text="${u.email}"></td>
+                    <td th:text="${u.telefono}"></td>
+                    <td th:text="${u.rol}"></td>
+
+                    <!-- Indicar si la cuenta se encuentra activa o inactiva -->
+                    <td>
+                        <span class="badge"
+                              th:classappend="${u.activo} ? 'bg-success' : 'bg-secondary'"
+                              th:text="${u.activo} ? 'Activo' : 'Inactivo'">
+                        </span>
+                    </td>
+
+                    <!-- Permitir editar la información del usuario -->
+                    <td>
+                        <a th:href="@{/usuarios/{id}/editar(id=${u.id})}"
+                           class="btn btn-primary btn-sm">Editar</a>
+                    </td>
+                </tr>
+
+                <!-- Mostrar un mensaje cuando la búsqueda no devuelve resultados -->
+                <tr th:if="${#lists.isEmpty(usuarios)}">
+                    <td colspan="8" class="text-center text-muted">
+                        No se encontraron usuarios registrados.
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
 
     </div>
-
-
-    <!-- Tabla para mostrar los usuarios que están registrados -->
-    <table class="table table-striped align-middle">
-
-        <!-- Encabezados de la tabla -->
-        <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Cédula</th>
-                <th>Correo</th>
-                <th>Teléfono</th>
-                <th>Rol</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-            <!-- Recorrer la lista de usuarios -->
-            <tr th:each="u : ${usuarios}">
-                <td th:text="${u.id}"></td>
-                <td th:text="${u.nombre}"></td>
-                <td th:text="${u.cedula}"></td>
-                <td th:text="${u.email}"></td>
-                <td th:text="${u.telefono}"></td>
-                <td th:text="${u.rol}"></td>
-
-                <!-- Mostrar si la cuenta está activa o inactiva -->
-                <td>
-                    <span class="badge"
-                          th:classappend="${u.activo} ? 'bg-success' : 'bg-secondary'"
-                          th:text="${u.activo} ? 'Activo' : 'Inactivo'">
-                    </span>
-                </td>
-
-                <!--Acciones para cada usuario-->
-                <td>
-                    <a th:href="@{/usuarios/{id}/editar(id=${u.id})}" class="btn btn-primary btn-sm">Editar</a>
-                </td>
-            </tr>
-
-            <!-- Mostrar mensaje si no hay usuarios registrados -->
-            <tr th:if="${#lists.isEmpty(usuarios)}">
-                <td colspan="8" class="text-center text-muted">No hay usuarios en el sistema</td>
-            </tr>
-
-        </tbody>
-    </table>
-
-</div>
 </body>
 </html>

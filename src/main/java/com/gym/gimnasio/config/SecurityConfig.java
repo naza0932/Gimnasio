@@ -71,7 +71,7 @@ public class SecurityConfig {
              //Consultar los reportes requiere ser ENTRENADOR
              .requestMatchers("/reportes/**").hasRole("ENTRENADOR")
 
-             //Las demás rutas neceistan que el usuario haya iniciado sesión
+             //Las demás rutas necesitan que el usuario haya iniciado sesión
              .anyRequest().authenticated()
             )
 

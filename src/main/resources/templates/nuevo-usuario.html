@@ -1,3 +1,8 @@
+<!--
+Vista: Formulario para agregar usuarios al sistema.
+Acceso: ENTRENADOR.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -60,6 +65,7 @@
             </select>
         </div>
 
+        <!-- Botones para guardar el usuario o cancelar el registro -->
         <button type="submit" class="btn btn-success">Guardar usuario</button>
         <a th:href="@{/usuarios}" class="btn btn-secondary">Cancelar</a>
     </form>

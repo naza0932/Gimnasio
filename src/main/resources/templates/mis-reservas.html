@@ -1,3 +1,8 @@
+<!--
+Vista: Consulta de las reservas realizadas por el cliente.
+Acceso: CLIENTE.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
@@ -37,6 +42,7 @@
 
         <tbody>
 
+            <!-- Recorrer y mostrar cada reserva registrada -->
             <tr th:each="reserva : ${reservas}">
                 <td th:text="${reserva.id}"></td>
                 <td th:text="${reserva.clase.nombre}"></td>
@@ -53,10 +59,12 @@
                         <button type="submit" class="btn btn-danger btn-sm">Cancelar</button>
                     </form>
                     
+                    <!-- Mostrar este mensaje si la reserva está cancelada o no tiene estado -->
                     <span th:if="${reserva.estado == null or reserva.estado.name() == 'CANCELADA'}">Sin acciones</span>
                 </td>
             </tr>
             
+            <!-- Mostrar un mensaje cuando el cliente todavía no tiene reservas -->
             <tr th:if="${#lists.isEmpty(reservas)}">
                 <td colspan="9" class="text-center">No tienes reservas registradas</td>
             </tr>

@@ -1,3 +1,8 @@
+<!--
+Vista: Consulta y actualización de los datos personales del usuario.
+Acceso: CLIENTE.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -11,11 +16,11 @@
     <h3>Mi perfil</h3>
     <p class="text-muted">Consulta y actualiza tus datos personales</p>
     
-    <!--Mnesaje de actualización-->
+    <!--Mensaje de actualización-->
     
     <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
 
-    <!--Mnesaje de error-->
+    <!--Mensaje de error-->
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
     <!--Formulario para actualizar el perfil-->
