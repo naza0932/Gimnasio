@@ -1,3 +1,8 @@
+<!--
+Vista: Administración y consulta de las reservas del gimnasio.
+Acceso: ENTRENADOR.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
@@ -38,7 +43,7 @@
             </select>
         </div>
 
-        
+        <!--Botón para aplicar los filtros o limpiar la búsqueda-->
         <div class="col-md-4 d-flex align-items-end gap-1">
             <button type="submit" class="btn btn-primary">Filtrar</button>
             <a th:href="@{/reservas/administrar}" class="btn btn-secondary">Limpiar filtros</a>
@@ -65,6 +70,7 @@
 
         <tbody>
 
+            <!--Recorrer la lista de reservas enviada desde el controlador-->
             <tr th:each="reserva : ${reservas}">
                 <td th:text="${reserva.id}"></td>
                 <td th:text="${reserva.cliente.nombre}"></td>
@@ -82,10 +88,12 @@
                         <button type="submit" class="btn btn-danger btn-sm">Cancelar</button>
                     </form>
                     
+                    <!--Mostrar este mensaje cuando la reserva no tenga acciones disponibles-->
                     <span th:if="${reserva.estado == null or reserva.estado.name() == 'CANCELADA'}">Sin acciones</span>
                 </td>
             </tr>
             
+            <!--Mostrar un mensaje cuando no existan reservas para consultar-->
             <tr th:if="${#lists.isEmpty(reservas)}">
                 <td colspan="10" class="text-center">No hay reservas registradas</td>
             </tr>

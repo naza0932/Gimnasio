@@ -1,3 +1,8 @@
+<!--
+Vista: Formulario para registrar o editar clases del gimnasio.
+Acceso: ENTRENADOR.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -8,10 +13,13 @@
 <body>
 <div class="container mt-4">
 
+    <!-- Mostrar el título según si se está creando o editando una clase -->
     <h2 th:text="${modo == 'crear'} ? 'Registrar clase' : 'Editar clase' "></h2>
     
+    <!-- Mostrar mensaje cuando ocurre algún error -->
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
+    <!-- Formulario para registrar o actualizar una clase -->
     <form th:object="${clase}" method="post" th:action="${modo == 'crear'} ? @{/clases/guardar} : @{/clases/{id}/actualizar(id=${clase.id})}">
 
         <!--Nombre de la clase-->

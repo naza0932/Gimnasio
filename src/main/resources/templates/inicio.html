@@ -1,3 +1,8 @@
+<!--
+Vista: Página principal del sistema de reservas del gimnasio.
+Acceso: CLIENTE y ENTRENADOR. Las opciones se muestran según el rol.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
@@ -8,11 +13,13 @@
 
 <body>
 
-    <!--Barra superior del sistema-->
+    <!-- Barra superior con el nombre del sistema, usuario y opción para cerrar sesión -->
     <nav class="navbar navbar-dark bg-dark px-3">
         <span class="navbar-brand">Sistema de Gimnasio</span>
 
         <div class="d-flex align-items-center gap-3">
+
+            <!-- Mostrar el correo del usuario que inició sesión -->
             <span class="text-white">Hola, <b th:text="${#authentication.name}"></b></span>
 
             <!--Botón para poder cerrar sesión-->

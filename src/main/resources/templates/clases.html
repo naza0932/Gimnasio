@@ -1,3 +1,8 @@
+<!--
+Vista: Listado y gestión de las clases del gimnasio.
+Acceso: CLIENTE y ENTRENADOR.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
@@ -45,6 +50,7 @@
 
         <tbody>
 
+            <!--Recorrer la lista de clases enviada desde el controlador-->
             <tr th:each="clase : ${clases}">
                 <td th:text="${clase.id}"></td>
                 <td th:text="${clase.nombre}"></td>
@@ -54,7 +60,9 @@
                 <td th:text="${clase.horaInicio}"></td>
                 <td th:text="${clase.horaFin}"></td>
                 <td th:text="${clase.capacidad}"></td>
+                <!--Mostrar la cantidad de cupos ocupados de cada clase-->
                 <td th:text="${cuposOcupados.get(clase.id)}"></td>
+                <!--Calcular los cupos disponibles restando los ocupados a la capacidad-->
                 <td th:text="${clase.capacidad - cuposOcupados.get(clase.id)}"></td>
 
                 <!--Accciones solo para ENTRENADOR-->
@@ -73,6 +81,8 @@
                 </td>
 
                 <td sec:authorize="hasRole('CLIENTE')">
+
+                    <!--Formulario para reservar la clase seleccionada-->
                     <form th:action="@{/reservas/guardar/{id}(id=${clase.id})}" method="post">
                       <button type="submit" class="btn btn-success btn-sm">
                        Reservar

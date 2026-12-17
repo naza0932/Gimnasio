@@ -1,3 +1,8 @@
+<!--
+Vista: Formulario para registrar los pagos de membresía de los clientes.
+Acceso: ENTRENADOR.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -10,10 +15,10 @@
 
     <h2>Registrar pago de membresia</h2>
 
-    <!--mensaje de error-->
+    <!--Mensaje de error-->
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
-    <!--mensaje de confirmación-->
+    <!--Mensaje de confirmación-->
     <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
 
     <!--Formulario para registrar el pago-->

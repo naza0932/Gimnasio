@@ -1,3 +1,8 @@
+<!--
+Vista: Formulario para editar la información de un usuario registrado.
+Acceso: ENTRENADOR.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -44,6 +49,7 @@
             <div class="invalid-feedback" th:errors="*{telefono}"></div>
         </div>
 
+        <!-- Campo opcional para cambiar la contraseña del usuario -->
         <div class="mb-3">
             <label class="form-label">Contraseña</label>
             <input type="password" th:field="*{password}" class="form-control">
@@ -58,7 +64,7 @@
             </select>
         </div>
 
-
+        <!-- Casilla para indicar si la cuenta del usuario permanece activa -->
         <div class="form-check mb-3">
             <input type="checkbox" th:field="*{activo}" class="form-check-input">
             <label class="form-check-label">Usuario activo</label>

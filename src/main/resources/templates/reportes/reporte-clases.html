@@ -1,3 +1,8 @@
+<!--
+Vista: Consulta y exportación del reporte de clases por período.
+Acceso: ENTRENADOR.
+-->
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
@@ -31,6 +36,7 @@
                 <input type="date" name="fechaFin" class="form-control" th:value="${fechaFin}" required>
             </div>
 
+            <!--Botón para generar el reporte con las fechas seleccionadas-->
             <div class="col-md-4 d-flex align-items-end">
                 <button type="submit" class="btn btn-primary">Generar reporte</button>
             </div>
@@ -41,6 +47,7 @@
     <div th:if="${reportes != null}" class="mb-3">
         <form th:action="@{/reportes/clases/excel}" method="get">
 
+            <!--Enviar las fechas seleccionadas para generar el mismo reporte-->
             <input type="hidden" name="fechaInicio" th:value="${fechaInicio}">
             <input type="hidden" name="fechaFin" th:value="${fechaFin}">
 
@@ -51,7 +58,8 @@
     <!--Boton para descargar el reporte en pdf-->
     <div th:if="${reportes != null}" class="mb-3">
         <form th:action="@{/reportes/clases/pdf}" method="get">
-
+            
+             <!--Enviar las fechas seleccionadas para generar el mismo reporte-->
             <input type="hidden" name="fechaInicio" th:value="${fechaInicio}">
             <input type="hidden" name="fechaFin" th:value="${fechaFin}">
 
